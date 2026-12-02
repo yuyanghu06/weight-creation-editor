@@ -36,6 +36,30 @@ Use the [controller runner guide](src/astra_loop/info.md#astra-written-controlle
 
 The exact checkpoint that placed a shoe in the bin by step 249 is available in the [private Hugging Face model repository](https://huggingface.co/yuyanghu06/weight-creation-editor) for users with access.
 
+## Use Quadrillion Qualia
+
+### Use an existing workspace in Chrome
+
+1. Open your [Qualia Cloud workspaces](https://app.quadrillion.ai/workspaces) and choose the workspace to use.
+2. Grant the Qualia GitHub App read access to this private repository, then choose **Clone from GitHub** in the workspace. [Qualia GitHub setup](https://docs.quadrillion.ai/mcp-integrations#grant-github-access)
+3. Open **Terminal** to work on the cloned code in Qualia Cloud. The workspace also has a **Hillclimb an agent** button for starting work from the browser. This route works without installing the Codex preview bundle. [Qualia terminal guide](https://docs.quadrillion.ai/terminal)
+
+The workspace controls have been checked in Chrome. Before running a robot trial there, verify that the workspace has a compatible GPU and can start the Isaac Sim and Isaac Lab versions above. The robot benchmark has yet to be run in Qualia Cloud.
+
+### Connect Hillclimb to this Codex project
+
+Hillclimb lets Codex send an experiment to Qualia Cloud and retrieve the results for local verification. Quadrillion distributes the Codex integration as a preview bundle. Ask `support@quadrillion.io` for the **Qualia Hillclimb preview bundle for Codex**. It requires Node.js 22 or newer. [Hillclimb setup](https://docs.quadrillion.ai/hillclimb) · [Quadrillion contact information](https://quadrillion.ai/policies)
+
+After receiving the bundle, copy its `skills/hillclimb` folder into `.agents/skills/hillclimb`. Append the following to this project's local `.codex/config.toml`, using the actual absolute path to the helper. This keeps the connection scoped to the trusted project. [Codex project settings](https://learn.chatgpt.com/docs/config-file/config-basic) · [Codex MCP configuration](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
+
+```toml
+[mcp_servers.qualia]
+command = "node"
+args = ["C:/path/to/weight-creation-editor/.agents/skills/hillclimb/scripts/qualia.mjs", "mcp"]
+```
+
+Restart Codex and invoke `$hillclimb` with the experiment objective. The helper opens a browser sign-in if needed. Complete it on the machine running Codex. This repo's helper setup and sign-in are pending receipt of the preview bundle. [Hillclimb sign-in](https://docs.quadrillion.ai/hillclimb#sign-in)
+
 ## Project files
 
 - [Runner and trial logic](src/astra_loop/info.md)
