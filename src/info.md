@@ -1,0 +1,13 @@
+# Project Python source
+
+[astra_loop/](astra_loop/info.md) contains the reusable weight-editing runner, model loader, tools, Isaac connection and restart code.
+
+[tools/](tools/info.md) contains six separate motor functions and two separate run/turn controls, grouped by purpose. Shared code handles curl.exe transport, measured-state checks, exact observations and setup verification. No observation-request tools or unrestricted shell tools are exposed to Qwen.
+
+[pretraining/collection/](pretraining/collection/info.md) implements the persistent Python worker and compatible CLI that preserve frozen requests, actual evidence and instructor judgments. In Phase 1, Python executes the exact pinned movements; the same persistent native Astra instructor personally inspects the saved evidence and judges every example. Fresh native Astra controllers select actions only in Phase 2, which requires separate collection authorization. The collection worker owns Isaac startup/reuse and never calls a model API, launches Codex or decides success.
+
+The separate [pretraining learner](pretraining/info.md) is now implemented and running the first basic-command Qwen learning stage. It reads saved demonstrations, adapts the language path and new numerical/return outputs, saves validation checkpoints and never operates Isaac. Original data and source model remain unchanged. See [current run](../milestones/pretraining-stage1/info.md).
+
+The deterministic parser is EXACTLY [data-parser/](data-parser/info.md), including the hyphen. It converts confirmed issued calls, never measured displacement or invented teacher vectors. The initial nineteen Phase 1 examples are historical and count toward the authorized 1,000-total pilot and 1,700-dispatch limit. The pilot is complete at 1,000 finalized records /1,700 consumed dispatches; no allowance remains. Completion evidence and exports are linked from the [pilot guide](../milestones/phase-1-pilot/info.md). Current runtime identity and consumed counts remain available in the [pilot runtime](../milestones/phase-1-pilot/runtime/current.json) and its live status, not these historical counts. The user deleted the three temporary Phase 2 workflow-test records; they remain excluded from training and their consumed test allowance is not restored.
+
+Canonical requirements: [dataset building](../docs/pretraining/dataset-building.md), [training](../docs/pretraining/training.md), [startup skill](../.agents/skills/start-dataset-loop/SKILL.md). Current collection and transition evidence are in the [pilot milestone](../milestones/phase-1-pilot/info.md) and [Python executor milestone](../milestones/phase1-python-executor/info.md).

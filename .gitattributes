@@ -1,0 +1,3 @@
+# The runner verifies files in the pinned benchmark config by byte hash.
+docs/astra-trials/run-2/config/** -text
+docs/astra-trials/run-2/preparation/isaaclab-source-manifest.json -text

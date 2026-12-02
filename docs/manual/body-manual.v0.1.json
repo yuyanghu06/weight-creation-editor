@@ -1,0 +1,1660 @@
+{
+  "schema_version": 1,
+  "manual_version": "0.1.0-observed",
+  "robot": "SO101",
+  "status": "unverified",
+  "robot_prim": "/World/Robot/base",
+  "asset": {
+    "source": "https://github.com/LightwheelAI/leisaac/releases/download/v0.1.0/so101_follower.usd",
+    "version": "LeIsaac robot asset release v0.1.0; source configuration 0.4.0",
+    "sha256": "64a877c3b82cdc4a48ab8a1f321a2dd3ef7c55d4b10bce222b58c530d978ae58",
+    "verification": "robot bytes hashed locally in prior reuse pass; loaded Windows dependency hash is handoff-reported, not exposed by current root-only MCP hash",
+    "source_config_commit": "24d3bcd3f1e4585740fc79921782c41617237812",
+    "runtime_asset_info": {
+      "name": null,
+      "version": null,
+      "status": "unavailable",
+      "source": "USD assetInfo allowlisted name/version only",
+      "robot_identity_verified": false
+    }
+  },
+  "controller_settings": {
+    "joint_order": [
+      "shoulder_pan",
+      "shoulder_lift",
+      "elbow_flex",
+      "wrist_flex",
+      "wrist_roll",
+      "gripper"
+    ],
+    "gains": {
+      "status": "available",
+      "value": [
+        [
+          17.80000114440918,
+          17.80000114440918,
+          17.80000114440918,
+          17.80000114440918,
+          17.80000114440918,
+          17.80000114440918
+        ],
+        [
+          0.6000000238418579,
+          0.6000000238418579,
+          0.6000000238418579,
+          0.6000000238418579,
+          0.6000000238418579,
+          0.6000000238418579
+        ]
+      ],
+      "source": "ArticulationController.get_gains returns stiffness,damping in runtime units"
+    },
+    "max_efforts": {
+      "status": "available",
+      "value": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "source": "ArticulationController.get_max_efforts; force/torque units depend on DOF and stage scale"
+    },
+    "effort_modes": {
+      "status": "available",
+      "value": [
+        "force",
+        "force",
+        "force",
+        "force",
+        "force",
+        "force"
+      ],
+      "source": "ArticulationController.get_effort_modes"
+    },
+    "joint_max_velocities": {
+      "status": "available",
+      "value": [
+        [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ]
+      ],
+      "source": "articulation view get_joint_max_velocities; radians/second for rotation; runtime length unit/second unverified for translation"
+    },
+    "drive_types": {
+      "status": "available",
+      "value": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "source": "articulation view get_drive_types; native values, no inferred enum mapping"
+    },
+    "controller_command_speed_cap_radians_per_second": 1.0,
+    "verification": "readback only; actuator tracking/coupling not inferred",
+    "override_status": "unverified; readback differences may be unit conversion, not evidence of overrides",
+    "gain_units": {
+      "angular_force_mode": {
+        "stiffness": "torque/radian",
+        "damping": "torque/(radian/second)"
+      },
+      "acceleration_or_other_mode": "mode-dependent; not normalized",
+      "translation": "runtime length scale unverified; not normalized"
+    },
+    "status": "readback_only_not_tracking_tested",
+    "physics_dt_seconds": 0.016666666666666666
+  },
+  "joint_mapping": [
+    {
+      "name": "shoulder_pan",
+      "runtime_index": 0,
+      "usd_path": "/World/Robot/joints/shoulder_pan",
+      "mapping_source": "SingleArticulation._articulation_view._physics_view.dof_paths",
+      "native_type": "rotation",
+      "position_unit": "radian",
+      "velocity_unit": "radian/second",
+      "runtime_limits": {
+        "lower": -1.9198598861694336,
+        "upper": 1.9198598861694336,
+        "has_limits_reported": true,
+        "unit": "radian"
+      },
+      "parent_link": "/World/Robot/base",
+      "child_link": "/World/Robot/shoulder",
+      "axis": "Z",
+      "axis_frame": "USD joint-local frame, oriented relative to body0/body1 by localRot0/localRot1; not global Z",
+      "local_frame_body0": {
+        "position_m": [
+          0.02079089917242527,
+          -0.023074500262737274,
+          0.09488169848918915
+        ],
+        "rotation_wxyz": [
+          8.963205004874908e-07,
+          -0.7071055173873901,
+          -0.7071080803871155,
+          8.963237405623659e-07
+        ]
+      },
+      "local_frame_body1": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "authored_limits_degrees": {
+        "lower": -109.99987030029297,
+        "upper": 109.99987030029297
+      },
+      "authored_angular_drive": {
+        "drive:angular:physics:damping": 0.010471975430846214,
+        "drive:angular:physics:maxForce": 10.0,
+        "drive:angular:physics:stiffness": 0.31066861748695374,
+        "drive:angular:physics:targetPosition": 0.0,
+        "drive:angular:physics:targetVelocity": 0.0,
+        "drive:angular:physics:type": "force"
+      },
+      "authored_drive_units": {
+        "targetPosition": "degree",
+        "targetVelocity": "degree/second",
+        "stiffness_damping_effort": "USD drive semantics; depends on force versus acceleration mode"
+      },
+      "runtime_gain_readback": {
+        "stiffness": 17.80000114440918,
+        "damping": 0.6000000238418579,
+        "units": {
+          "angular_force_mode": {
+            "stiffness": "torque/radian",
+            "damping": "torque/(radian/second)"
+          },
+          "acceleration_or_other_mode": "mode-dependent; not normalized",
+          "translation": "runtime length scale unverified; not normalized"
+        }
+      },
+      "observed_position_radians": 0.0,
+      "observed_velocity_radians_per_second": 0.0,
+      "gateway_max_command_speed_radians_per_second": 1.0,
+      "positive_direction": {
+        "status": "unverified",
+        "empirical_description": null
+      },
+      "conservative_working_range_radians": null,
+      "zero_configuration": "all six measured positions zero; see paired images at 0.03333333507180214 s; no settled-home claim",
+      "mimic_metadata": {
+        "attributes": {
+          "items": [],
+          "truncated": false,
+          "limit": 64
+        },
+        "verified": false
+      },
+      "calibration_probes": []
+    },
+    {
+      "name": "shoulder_lift",
+      "runtime_index": 1,
+      "usd_path": "/World/Robot/joints/shoulder_lift",
+      "mapping_source": "SingleArticulation._articulation_view._physics_view.dof_paths",
+      "native_type": "rotation",
+      "position_unit": "radian",
+      "velocity_unit": "radian/second",
+      "runtime_limits": {
+        "lower": -1.7453298568725586,
+        "upper": 1.7453298568725586,
+        "has_limits_reported": true,
+        "unit": "radian"
+      },
+      "parent_link": "/World/Robot/shoulder",
+      "child_link": "/World/Robot/upper_arm",
+      "axis": "Z",
+      "axis_frame": "USD joint-local frame, oriented relative to body0/body1 by localRot0/localRot1; not global Z",
+      "local_frame_body0": {
+        "position_m": [
+          -0.030399199575185776,
+          -0.01827779971063137,
+          -0.05420000106096268
+        ],
+        "rotation_wxyz": [
+          0.49999821186065674,
+          -0.5,
+          -0.5,
+          -0.500001847743988
+        ]
+      },
+      "local_frame_body1": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "authored_limits_degrees": {
+        "lower": -100.00003814697266,
+        "upper": 100.00003814697266
+      },
+      "authored_angular_drive": {
+        "drive:angular:physics:damping": 0.010471975430846214,
+        "drive:angular:physics:maxForce": 10.0,
+        "drive:angular:physics:stiffness": 0.31066861748695374,
+        "drive:angular:physics:targetPosition": 0.0,
+        "drive:angular:physics:targetVelocity": 0.0,
+        "drive:angular:physics:type": "force"
+      },
+      "authored_drive_units": {
+        "targetPosition": "degree",
+        "targetVelocity": "degree/second",
+        "stiffness_damping_effort": "USD drive semantics; depends on force versus acceleration mode"
+      },
+      "runtime_gain_readback": {
+        "stiffness": 17.80000114440918,
+        "damping": 0.6000000238418579,
+        "units": {
+          "angular_force_mode": {
+            "stiffness": "torque/radian",
+            "damping": "torque/(radian/second)"
+          },
+          "acceleration_or_other_mode": "mode-dependent; not normalized",
+          "translation": "runtime length scale unverified; not normalized"
+        }
+      },
+      "observed_position_radians": 0.0,
+      "observed_velocity_radians_per_second": 0.0,
+      "gateway_max_command_speed_radians_per_second": 1.0,
+      "positive_direction": {
+        "status": "unverified",
+        "empirical_description": null
+      },
+      "conservative_working_range_radians": null,
+      "zero_configuration": "all six measured positions zero; see paired images at 0.03333333507180214 s; no settled-home claim",
+      "mimic_metadata": {
+        "attributes": {
+          "items": [],
+          "truncated": false,
+          "limit": 64
+        },
+        "verified": false
+      },
+      "calibration_probes": []
+    },
+    {
+      "name": "elbow_flex",
+      "runtime_index": 2,
+      "usd_path": "/World/Robot/joints/elbow_flex",
+      "mapping_source": "SingleArticulation._articulation_view._physics_view.dof_paths",
+      "native_type": "rotation",
+      "position_unit": "radian",
+      "velocity_unit": "radian/second",
+      "runtime_limits": {
+        "lower": -1.7453298568725586,
+        "upper": 1.5707999467849731,
+        "has_limits_reported": true,
+        "unit": "radian"
+      },
+      "parent_link": "/World/Robot/upper_arm",
+      "child_link": "/World/Robot/lower_arm",
+      "axis": "Z",
+      "axis_frame": "USD joint-local frame, oriented relative to body0/body1 by localRot0/localRot1; not global Z",
+      "local_frame_body0": {
+        "position_m": [
+          -0.11257000267505646,
+          -0.02800000086426735,
+          2.463309982865026e-16
+        ],
+        "rotation_wxyz": [
+          0.7071055173873901,
+          -6.378481024136022e-16,
+          -2.306070757003678e-16,
+          0.7071080803871155
+        ]
+      },
+      "local_frame_body1": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "authored_limits_degrees": {
+        "lower": -100.00003814697266,
+        "upper": 90.00020599365234
+      },
+      "authored_angular_drive": {
+        "drive:angular:physics:damping": 0.010471975430846214,
+        "drive:angular:physics:maxForce": 10.0,
+        "drive:angular:physics:stiffness": 0.31066861748695374,
+        "drive:angular:physics:targetPosition": 0.0,
+        "drive:angular:physics:targetVelocity": 0.0,
+        "drive:angular:physics:type": "force"
+      },
+      "authored_drive_units": {
+        "targetPosition": "degree",
+        "targetVelocity": "degree/second",
+        "stiffness_damping_effort": "USD drive semantics; depends on force versus acceleration mode"
+      },
+      "runtime_gain_readback": {
+        "stiffness": 17.80000114440918,
+        "damping": 0.6000000238418579,
+        "units": {
+          "angular_force_mode": {
+            "stiffness": "torque/radian",
+            "damping": "torque/(radian/second)"
+          },
+          "acceleration_or_other_mode": "mode-dependent; not normalized",
+          "translation": "runtime length scale unverified; not normalized"
+        }
+      },
+      "observed_position_radians": 0.0,
+      "observed_velocity_radians_per_second": 0.0,
+      "gateway_max_command_speed_radians_per_second": 1.0,
+      "positive_direction": {
+        "status": "unverified",
+        "empirical_description": null
+      },
+      "conservative_working_range_radians": null,
+      "zero_configuration": "all six measured positions zero; see paired images at 0.03333333507180214 s; no settled-home claim",
+      "mimic_metadata": {
+        "attributes": {
+          "items": [],
+          "truncated": false,
+          "limit": 64
+        },
+        "verified": false
+      },
+      "calibration_probes": []
+    },
+    {
+      "name": "wrist_flex",
+      "runtime_index": 3,
+      "usd_path": "/World/Robot/joints/wrist_flex",
+      "mapping_source": "SingleArticulation._articulation_view._physics_view.dof_paths",
+      "native_type": "rotation",
+      "position_unit": "radian",
+      "velocity_unit": "radian/second",
+      "runtime_limits": {
+        "lower": -1.65805983543396,
+        "upper": 1.65805983543396,
+        "has_limits_reported": true,
+        "unit": "radian"
+      },
+      "parent_link": "/World/Robot/lower_arm",
+      "child_link": "/World/Robot/wrist",
+      "axis": "Z",
+      "axis_frame": "USD joint-local frame, oriented relative to body0/body1 by localRot0/localRot1; not global Z",
+      "local_frame_body0": {
+        "position_m": [
+          -0.13490000367164612,
+          0.005200000014156103,
+          1.6523200080520705e-16
+        ],
+        "rotation_wxyz": [
+          0.7071055173873901,
+          2.1600661526382375e-15,
+          -1.3619622753403187e-16,
+          -0.7071080803871155
+        ]
+      },
+      "local_frame_body1": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "authored_limits_degrees": {
+        "lower": -94.99983215332031,
+        "upper": 94.99983215332031
+      },
+      "authored_angular_drive": {
+        "drive:angular:physics:damping": 0.010471975430846214,
+        "drive:angular:physics:maxForce": 10.0,
+        "drive:angular:physics:stiffness": 0.31066861748695374,
+        "drive:angular:physics:targetPosition": 0.0,
+        "drive:angular:physics:targetVelocity": 0.0,
+        "drive:angular:physics:type": "force"
+      },
+      "authored_drive_units": {
+        "targetPosition": "degree",
+        "targetVelocity": "degree/second",
+        "stiffness_damping_effort": "USD drive semantics; depends on force versus acceleration mode"
+      },
+      "runtime_gain_readback": {
+        "stiffness": 17.80000114440918,
+        "damping": 0.6000000238418579,
+        "units": {
+          "angular_force_mode": {
+            "stiffness": "torque/radian",
+            "damping": "torque/(radian/second)"
+          },
+          "acceleration_or_other_mode": "mode-dependent; not normalized",
+          "translation": "runtime length scale unverified; not normalized"
+        }
+      },
+      "observed_position_radians": 0.0,
+      "observed_velocity_radians_per_second": 0.0,
+      "gateway_max_command_speed_radians_per_second": 1.0,
+      "positive_direction": {
+        "status": "unverified",
+        "empirical_description": null
+      },
+      "conservative_working_range_radians": null,
+      "zero_configuration": "all six measured positions zero; see paired images at 0.03333333507180214 s; no settled-home claim",
+      "mimic_metadata": {
+        "attributes": {
+          "items": [],
+          "truncated": false,
+          "limit": 64
+        },
+        "verified": false
+      },
+      "calibration_probes": []
+    },
+    {
+      "name": "wrist_roll",
+      "runtime_index": 4,
+      "usd_path": "/World/Robot/joints/wrist_roll",
+      "mapping_source": "SingleArticulation._articulation_view._physics_view.dof_paths",
+      "native_type": "rotation",
+      "position_unit": "radian",
+      "velocity_unit": "radian/second",
+      "runtime_limits": {
+        "lower": -2.792530059814453,
+        "upper": 2.792530059814453,
+        "has_limits_reported": true,
+        "unit": "radian"
+      },
+      "parent_link": "/World/Robot/wrist",
+      "child_link": "/World/Robot/gripper",
+      "axis": "Z",
+      "axis_frame": "USD joint-local frame, oriented relative to body0/body1 by localRot0/localRot1; not global Z",
+      "local_frame_body0": {
+        "position_m": [
+          0.0,
+          -0.06109999865293503,
+          0.01810000091791153
+        ],
+        "rotation_wxyz": [
+          8.631541845716129e-07,
+          9.294899427914061e-07,
+          0.7071080803871155,
+          0.7071055173873901
+        ]
+      },
+      "local_frame_body1": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "authored_limits_degrees": {
+        "lower": -160.00018310546875,
+        "upper": 160.00018310546875
+      },
+      "authored_angular_drive": {
+        "drive:angular:physics:damping": 0.010471975430846214,
+        "drive:angular:physics:maxForce": 10.0,
+        "drive:angular:physics:stiffness": 0.31066861748695374,
+        "drive:angular:physics:targetPosition": 0.0,
+        "drive:angular:physics:targetVelocity": 0.0,
+        "drive:angular:physics:type": "force"
+      },
+      "authored_drive_units": {
+        "targetPosition": "degree",
+        "targetVelocity": "degree/second",
+        "stiffness_damping_effort": "USD drive semantics; depends on force versus acceleration mode"
+      },
+      "runtime_gain_readback": {
+        "stiffness": 17.80000114440918,
+        "damping": 0.6000000238418579,
+        "units": {
+          "angular_force_mode": {
+            "stiffness": "torque/radian",
+            "damping": "torque/(radian/second)"
+          },
+          "acceleration_or_other_mode": "mode-dependent; not normalized",
+          "translation": "runtime length scale unverified; not normalized"
+        }
+      },
+      "observed_position_radians": 0.0,
+      "observed_velocity_radians_per_second": 0.0,
+      "gateway_max_command_speed_radians_per_second": 1.0,
+      "positive_direction": {
+        "status": "unverified",
+        "empirical_description": null
+      },
+      "conservative_working_range_radians": null,
+      "zero_configuration": "all six measured positions zero; see paired images at 0.03333333507180214 s; no settled-home claim",
+      "mimic_metadata": {
+        "attributes": {
+          "items": [],
+          "truncated": false,
+          "limit": 64
+        },
+        "verified": false
+      },
+      "calibration_probes": []
+    },
+    {
+      "name": "gripper",
+      "runtime_index": 5,
+      "usd_path": "/World/Robot/joints/gripper",
+      "mapping_source": "SingleArticulation._articulation_view._physics_view.dof_paths",
+      "native_type": "rotation",
+      "position_unit": "radian",
+      "velocity_unit": "radian/second",
+      "runtime_limits": {
+        "lower": -0.17453299462795258,
+        "upper": 1.7453298568725586,
+        "has_limits_reported": true,
+        "unit": "radian"
+      },
+      "parent_link": "/World/Robot/gripper",
+      "child_link": "/World/Robot/jaw",
+      "axis": "Z",
+      "axis_frame": "USD joint-local frame, oriented relative to body0/body1 by localRot0/localRot1; not global Z",
+      "local_frame_body0": {
+        "position_m": [
+          0.02019999921321869,
+          0.018799999728798866,
+          -0.023399999365210533
+        ],
+        "rotation_wxyz": [
+          0.7071055173873901,
+          0.7071080803871155,
+          -4.920380085765867e-15,
+          -4.8840093380437145e-15
+        ]
+      },
+      "local_frame_body1": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "authored_limits_degrees": {
+        "lower": -10.000003814697266,
+        "upper": 100.00003814697266
+      },
+      "authored_angular_drive": {
+        "drive:angular:physics:damping": 0.010471975430846214,
+        "drive:angular:physics:maxForce": 10.0,
+        "drive:angular:physics:stiffness": 0.31066861748695374,
+        "drive:angular:physics:targetPosition": 0.0,
+        "drive:angular:physics:targetVelocity": 0.0,
+        "drive:angular:physics:type": "force"
+      },
+      "authored_drive_units": {
+        "targetPosition": "degree",
+        "targetVelocity": "degree/second",
+        "stiffness_damping_effort": "USD drive semantics; depends on force versus acceleration mode"
+      },
+      "runtime_gain_readback": {
+        "stiffness": 17.80000114440918,
+        "damping": 0.6000000238418579,
+        "units": {
+          "angular_force_mode": {
+            "stiffness": "torque/radian",
+            "damping": "torque/(radian/second)"
+          },
+          "acceleration_or_other_mode": "mode-dependent; not normalized",
+          "translation": "runtime length scale unverified; not normalized"
+        }
+      },
+      "observed_position_radians": 0.0,
+      "observed_velocity_radians_per_second": 0.0,
+      "gateway_max_command_speed_radians_per_second": 1.0,
+      "positive_direction": {
+        "status": "unverified",
+        "empirical_description": null
+      },
+      "conservative_working_range_radians": null,
+      "zero_configuration": "all six measured positions zero; see paired images at 0.03333333507180214 s; no settled-home claim",
+      "mimic_metadata": {
+        "attributes": {
+          "items": [],
+          "truncated": false,
+          "limit": 64
+        },
+        "verified": false
+      },
+      "calibration_probes": []
+    }
+  ],
+  "home_pose_radians": null,
+  "cameras": [
+    {
+      "name": "front",
+      "usd_path": "/World/Robot/base/front_camera",
+      "exists": true,
+      "resolution": {
+        "width": 640,
+        "height": 480,
+        "source": "worker fixed render product configuration"
+      },
+      "render_product_path": {
+        "status": "available",
+        "value": "/Render/OmniverseKit/HydraTextures/Replicator",
+        "source": "configured Replicator render product.path getter"
+      },
+      "optical_frame": "USD camera looks along local -Z; local +Y is up; local +X is right",
+      "world_transform": {
+        "status": "available",
+        "value": [
+          [
+            -0.802956776699149,
+            0.5793015129254169,
+            0.14025038992899838,
+            0.0
+          ],
+          [
+            -0.05617091021223534,
+            -0.30780390970190796,
+            0.9497902831773701,
+            0.0
+          ],
+          [
+            0.5933845663638732,
+            0.7547625522603403,
+            0.2796931284579856,
+            0.0
+          ],
+          [
+            0.9499578420656636,
+            0.11040639869302382,
+            0.38999421114102245,
+            1.0
+          ]
+        ],
+        "source": "USD XformCache at default time; no render or physics step"
+      },
+      "attributes": {
+        "items": [
+          {
+            "name": "clippingRange",
+            "authored": true,
+            "value": {
+              "status": "available",
+              "value": [
+                0.009999999776482582,
+                50.0
+              ],
+              "source": "USD attribute Get at default time"
+            }
+          },
+          {
+            "name": "focalLength",
+            "authored": true,
+            "value": {
+              "status": "available",
+              "value": 40.599998474121094,
+              "source": "USD attribute Get at default time"
+            }
+          },
+          {
+            "name": "horizontalAperture",
+            "authored": true,
+            "value": {
+              "status": "available",
+              "value": 38.11000061035156,
+              "source": "USD attribute Get at default time"
+            }
+          },
+          {
+            "name": "horizontalApertureOffset",
+            "authored": false,
+            "value": {
+              "status": "available",
+              "value": 0.0,
+              "source": "USD attribute Get at default time"
+            }
+          },
+          {
+            "name": "projection",
+            "authored": false,
+            "value": {
+              "status": "available",
+              "value": "perspective",
+              "source": "USD attribute Get at default time"
+            }
+          },
+          {
+            "name": "verticalAperture",
+            "authored": true,
+            "value": {
+              "status": "available",
+              "value": 28.582500457763672,
+              "source": "USD attribute Get at default time"
+            }
+          },
+          {
+            "name": "verticalApertureOffset",
+            "authored": false,
+            "value": {
+              "status": "available",
+              "value": 0.0,
+              "source": "USD attribute Get at default time"
+            }
+          }
+        ],
+        "truncated": false,
+        "limit": 64
+      },
+      "image_captured": true,
+      "capture_evidence": "evidence/2026-10-19-so101-live/views/camera-001.png",
+      "image_sha256": "cbefbee986f27d7f2b67732db2d018e54762af3b5ee232cacdabd927046cb725",
+      "capture_simulation_time_seconds": 0.03333333507180214,
+      "source_mount_reference": {
+        "name": "front",
+        "parent": "base",
+        "position_m": [
+          -0.6,
+          -0.75,
+          0.38
+        ],
+        "rotation_wxyz": [
+          0.77337,
+          0.55078,
+          -0.2374,
+          -0.20537
+        ],
+        "convention": "opengl",
+        "focal_length_mm": 40.6,
+        "horizontal_aperture_mm": 38.11,
+        "clipping_range_m": [
+          0.01,
+          50
+        ]
+      },
+      "source_mount_verification": "source file and Windows handoff only; current MCP reports default-time world matrix, not explicit local mount attributes",
+      "wrist_conversion_reported_by_windows": null,
+      "image_coordinates": "pixel x increases right; pixel y increases down; not world-axis coordinates",
+      "visual_review": "yellow robot, wooden table and red cube visible",
+      "empirical_camera_motion_calibration": "unverified",
+      "default_time_transform_limitation": "may differ from live physics or Fabric; no calibrated world/image projection established"
+    },
+    {
+      "name": "wrist",
+      "usd_path": "/World/Robot/gripper/wrist_camera",
+      "exists": true,
+      "resolution": {
+        "width": 640,
+        "height": 480,
+        "source": "worker fixed render product configuration"
+      },
+      "render_product_path": {
+        "status": "available",
+        "value": "/Render/OmniverseKit/HydraTextures/Replicator_01",
+        "source": "configured Replicator render product.path getter"
+      },
+      "optical_frame": "USD camera looks along local -Z; local +Y is up; local +X is right",
+      "world_transform": {
+        "status": "available",
+        "value": [
+          [
+            -0.043010616228774064,
+            0.15570623940347736,
+            0.9868665836385626,
+            0.0
+          ],
+          [
+            -0.6690061727107293,
+            0.7291346827276453,
+            -0.14419901289051074,
+            0.0
+          ],
+          [
+            -0.7420113393786935,
+            -0.6664219245001495,
+            0.0728079032726133,
+            0.0
+          ],
+          [
+            0.22932676800465857,
+            -0.3203809030382051,
+            0.26915168388783833,
+            1.0
+          ]
+        ],
+        "source": "USD XformCache at default time; no render or physics step"
+      },
+      "attributes": {
+        "items": [
+          {
+            "name": "clippingRange",
+            "authored": true,
+            "value": {
+              "status": "available",
+              "value": [
+                0.009999999776482582,
+                50.0
+              ],
+              "source": "USD attribute Get at default time"
+            }
+          },
+          {
+            "name": "focalLength",
+            "authored": true,
+            "value": {
+              "status": "available",
+              "value": 36.5,
+              "source": "USD attribute Get at default time"
+            }
+          },
+          {
+            "name": "horizontalAperture",
+            "authored": true,
+            "value": {
+              "status": "available",
+              "value": 36.83000183105469,
+              "source": "USD attribute Get at default time"
+            }
+          },
+          {
+            "name": "horizontalApertureOffset",
+            "authored": false,
+            "value": {
+              "status": "available",
+              "value": 0.0,
+              "source": "USD attribute Get at default time"
+            }
+          },
+          {
+            "name": "projection",
+            "authored": false,
+            "value": {
+              "status": "available",
+              "value": "perspective",
+              "source": "USD attribute Get at default time"
+            }
+          },
+          {
+            "name": "verticalAperture",
+            "authored": true,
+            "value": {
+              "status": "available",
+              "value": 27.622499465942383,
+              "source": "USD attribute Get at default time"
+            }
+          },
+          {
+            "name": "verticalApertureOffset",
+            "authored": false,
+            "value": {
+              "status": "available",
+              "value": 0.0,
+              "source": "USD attribute Get at default time"
+            }
+          }
+        ],
+        "truncated": false,
+        "limit": 64
+      },
+      "image_captured": true,
+      "capture_evidence": "evidence/2026-10-19-so101-live/views/camera-002.png",
+      "image_sha256": "942ad8ff1c518bb099c9250b68489e42c9039c79003b9244d34f275b6c5d938b",
+      "capture_simulation_time_seconds": 0.03333333507180214,
+      "source_mount_reference": {
+        "name": "wrist",
+        "parent": "gripper",
+        "position_m": [
+          -0.001,
+          0.1,
+          -0.04
+        ],
+        "rotation_wxyz": [
+          -0.404379,
+          -0.912179,
+          -0.0451242,
+          0.0486914
+        ],
+        "convention": "ros",
+        "focal_length_mm": 36.5,
+        "horizontal_aperture_mm": 36.83,
+        "clipping_range_m": [
+          0.01,
+          50
+        ]
+      },
+      "source_mount_verification": "source file and Windows handoff only; current MCP reports default-time world matrix, not explicit local mount attributes",
+      "wrist_conversion_reported_by_windows": "normalize q_ros then q_usd=q_ros*(0,1,0,0)",
+      "image_coordinates": "pixel x increases right; pixel y increases down; not world-axis coordinates",
+      "visual_review": "gripper fingers and table edge visible; red cube not visible",
+      "empirical_camera_motion_calibration": "unverified",
+      "default_time_transform_limitation": "may differ from live physics or Fabric; no calibrated world/image projection established"
+    }
+  ],
+  "gripper": {
+    "status": "unverified",
+    "joint_name": "gripper",
+    "child_link": "/World/Robot/jaw",
+    "coupling": null,
+    "mimic_inspection": {
+      "verified": false,
+      "reason": "No coupling behavior test performed"
+    },
+    "open_close_direction": null,
+    "usable_range_radians": null,
+    "contact_or_grasp_verified": false
+  },
+  "reset": {
+    "status": "unverified",
+    "evidence": []
+  },
+  "skills": {},
+  "ik": {
+    "status": "unverified",
+    "provider": "IsaacLab via LeIsaac",
+    "arm_joints": [],
+    "end_effector_body": null
+  },
+  "evidence": [
+    {
+      "path": "evidence/2026-10-19-so101-live/inspection/trace.json",
+      "type": "MacBook live MCP inspection with client UTC receipts"
+    },
+    {
+      "path": "evidence/2026-10-19-so101-live/inspection/discovery.json",
+      "type": "current advertised tool schemas"
+    },
+    {
+      "path": "evidence/2026-10-19-so101-live/inspection/scene-manifest.json",
+      "type": "derived exact first scene report, no schema conversion"
+    },
+    {
+      "path": "evidence/2026-10-19-so101-live/views/trace.json",
+      "type": "paired views and exact unchanged state comparison"
+    },
+    {
+      "path": "integrations/leisaac/jev-vla-stack.json",
+      "type": "historical local source references; not calibration"
+    }
+  ],
+  "invalidate_on": [
+    "asset",
+    "joint mapping",
+    "drives",
+    "camera pose",
+    "scene collision geometry",
+    "controller or gateway semantics"
+  ],
+  "inspection_status": "live_read_only_verified",
+  "robot_container": "/World/Robot",
+  "observed_at_utc": "2026-10-19T19:01:46.327220+00:00",
+  "scene": {
+    "root_layer": {
+      "identifier": "C:/Users/Yuyang Hu/Documents/AstraBot-isaac-integration/generated/so101_table.usda",
+      "real_path": "C:\\Users\\Yuyang Hu\\Documents\\AstraBot-isaac-integration\\generated\\so101_table.usda",
+      "sha256": "205a28b9a714d68d781f0b883ab84f9570d92b2bc4a3907c882865c9ed524cb5",
+      "status": "available",
+      "source": "USD root layer file bytes",
+      "includes_in_memory_edits": false,
+      "size_bytes": 8102
+    },
+    "root_layer_dirty": true,
+    "session_layer_dirty": true,
+    "units": {
+      "usd_length": "stage_length_unit",
+      "meters_per_stage_unit": 1.0,
+      "usd_angular_joint_limits_and_drive_targets": "degree",
+      "runtime_revolute_position": "radian",
+      "runtime_prismatic_position": "runtime_length_unit_unverified",
+      "runtime_prismatic_to_meters": null,
+      "runtime_prismatic_limitation": "No prismatic/non-meter stage calibration performed; USD stage conversion must not be assumed to apply to runtime tensors",
+      "up_axis": "Z",
+      "poses": "USD world frame; matrices use USD row-vector convention; translations in stage units",
+      "quaternions": "real=w, imaginary=[x,y,z]",
+      "joint_local_frames": "localPos0/localRot0 relative to body0; localPos1/localRot1 relative to body1; absent body target denotes world",
+      "simulation_time": "second"
+    },
+    "physics": {
+      "running": false,
+      "simulation_time_seconds": 0.03333333507180214,
+      "physics_dt_seconds": 0.016666666666666666,
+      "inspection_advances_simulation": false
+    },
+    "coverage": {
+      "dependency_coverage_complete": false,
+      "hash_scope": "root file only; no referenced assets, sublayers, textures, or in-memory edits hashed",
+      "max_hash_bytes": 16777216,
+      "max_prims": 2000,
+      "per_category_limit": 256,
+      "traversal_includes_instance_proxies": false,
+      "category_may_be_truncated": {
+        "joints": false,
+        "articulations": false,
+        "cameras": false
+      }
+    },
+    "asset_identity": {
+      "name": null,
+      "version": null,
+      "status": "unavailable",
+      "source": "USD assetInfo allowlisted name/version only",
+      "robot_identity_verified": false
+    },
+    "root_hash_matches_windows_handoff": true
+  },
+  "runtime": {
+    "isaac_sim": "6.2.0-rc.14+release.52805.02189a84.gl",
+    "python": "3.12.14",
+    "torch": "2.11.0+cu128",
+    "isaaclab_status": "not_observed",
+    "leisaac_status": "not_observed",
+    "framework_compatibility": "not established; standalone USD integration only"
+  },
+  "fixed_base": {
+    "status": "authored_metadata_observed",
+    "usd_path": "/World/Robot/FixedBase",
+    "body0_targets": [],
+    "body1_targets": [
+      "/World/Robot/base"
+    ],
+    "world_anchor_position_m": [
+      0.3499999940395355,
+      -0.6399999856948853,
+      0.009999999776482582
+    ],
+    "world_anchor_rotation_wxyz": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "dynamic_response_verified": false
+  },
+  "articulation_metadata": [
+    {
+      "usd_path": "/World/Robot/base",
+      "applied_schemas": [
+        "PhysxArticulationAPI",
+        "PhysxRigidBodyAPI",
+        "PhysicsRigidBodyAPI",
+        "PhysicsMassAPI",
+        "PhysicsArticulationRootAPI"
+      ],
+      "physics": {
+        "items": [
+          {
+            "name": "physxArticulation:articulationEnabled",
+            "authored": false,
+            "value": {
+              "status": "available",
+              "value": true,
+              "source": "USD attribute Get at default time"
+            }
+          },
+          {
+            "name": "physxArticulation:enabledSelfCollisions",
+            "authored": true,
+            "value": {
+              "status": "available",
+              "value": true,
+              "source": "USD attribute Get at default time"
+            }
+          },
+          {
+            "name": "physxArticulation:sleepThreshold",
+            "authored": false,
+            "value": {
+              "status": "available",
+              "value": 4.999999873689376e-05,
+              "source": "USD attribute Get at default time"
+            }
+          },
+          {
+            "name": "physxArticulation:solverPositionIterationCount",
+            "authored": true,
+            "value": {
+              "status": "available",
+              "value": 4,
+              "source": "USD attribute Get at default time"
+            }
+          },
+          {
+            "name": "physxArticulation:solverVelocityIterationCount",
+            "authored": true,
+            "value": {
+              "status": "available",
+              "value": 4,
+              "source": "USD attribute Get at default time"
+            }
+          },
+          {
+            "name": "physxArticulation:stabilizationThreshold",
+            "authored": false,
+            "value": {
+              "status": "available",
+              "value": 9.999999747378752e-06,
+              "source": "USD attribute Get at default time"
+            }
+          }
+        ],
+        "truncated": false,
+        "limit": 64
+      }
+    }
+  ],
+  "initial_observation": {
+    "simulation_time_seconds": 0.03333333507180214,
+    "running": false,
+    "joint_positions_radians": {
+      "shoulder_pan": 0.0,
+      "shoulder_lift": 0.0,
+      "elbow_flex": 0.0,
+      "wrist_flex": 0.0,
+      "wrist_roll": 0.0,
+      "gripper": 0.0
+    },
+    "joint_velocities_radians_per_second": {
+      "shoulder_pan": 0.0,
+      "shoulder_lift": 0.0,
+      "elbow_flex": 0.0,
+      "wrist_flex": 0.0,
+      "wrist_roll": 0.0,
+      "gripper": 0.0
+    },
+    "settled_home_pose_verified": false
+  },
+  "collision": {
+    "status": "authored_inventory_observed_runtime_shapes_unverified",
+    "source": "USD PhysicsCollisionAPI and selected composed attributes",
+    "entries": [
+      {
+        "usd_path": "/World/Scene/counter_right_main_group/geometry_0",
+        "usd_type": "Mesh",
+        "attributes": {
+          "items": [
+            {
+              "name": "physics:approximation",
+              "authored": true,
+              "value": {
+                "status": "available",
+                "value": "convexHull",
+                "source": "USD attribute Get at default time"
+              }
+            },
+            {
+              "name": "physics:collisionEnabled",
+              "authored": false,
+              "value": {
+                "status": "available",
+                "value": true,
+                "source": "USD attribute Get at default time"
+              }
+            }
+          ],
+          "truncated": false,
+          "limit": 64
+        },
+        "relationships": {
+          "source": "USD relationship prim targets; no asset loading",
+          "items": [
+            {
+              "name": "physics:filteredPairs",
+              "targets": [
+                "/World/Scene/counter_right_main_group",
+                "/World/Scene/counter_right_main_group/world_fixed_joint"
+              ],
+              "targets_truncated": false
+            }
+          ],
+          "truncated": false
+        }
+      },
+      {
+        "usd_path": "/World/Scene/cube/cube/Collisions/cube",
+        "usd_type": "Mesh",
+        "attributes": {
+          "items": [
+            {
+              "name": "physics:approximation",
+              "authored": true,
+              "value": {
+                "status": "available",
+                "value": "convexHull",
+                "source": "USD attribute Get at default time"
+              }
+            },
+            {
+              "name": "physics:collisionEnabled",
+              "authored": true,
+              "value": {
+                "status": "available",
+                "value": true,
+                "source": "USD attribute Get at default time"
+              }
+            },
+            {
+              "name": "physxCollision:contactOffset",
+              "authored": false,
+              "value": {
+                "status": "available",
+                "value": null,
+                "source": "USD attribute Get at default time"
+              }
+            },
+            {
+              "name": "physxCollision:minTorsionalPatchRadius",
+              "authored": false,
+              "value": {
+                "status": "available",
+                "value": 0.0,
+                "source": "USD attribute Get at default time"
+              }
+            },
+            {
+              "name": "physxCollision:restOffset",
+              "authored": false,
+              "value": {
+                "status": "available",
+                "value": null,
+                "source": "USD attribute Get at default time"
+              }
+            },
+            {
+              "name": "physxCollision:torsionalPatchRadius",
+              "authored": false,
+              "value": {
+                "status": "available",
+                "value": 0.0,
+                "source": "USD attribute Get at default time"
+              }
+            }
+          ],
+          "truncated": false,
+          "limit": 64
+        },
+        "relationships": {
+          "source": "USD relationship prim targets; no asset loading",
+          "items": [],
+          "truncated": false
+        }
+      },
+      {
+        "usd_path": "/World/Robot/base/collisions",
+        "usd_type": "Xform",
+        "attributes": {
+          "items": [
+            {
+              "name": "physics:approximation",
+              "authored": true,
+              "value": {
+                "status": "available",
+                "value": "convexDecomposition",
+                "source": "USD attribute Get at default time"
+              }
+            },
+            {
+              "name": "physics:collisionEnabled",
+              "authored": false,
+              "value": {
+                "status": "available",
+                "value": true,
+                "source": "USD attribute Get at default time"
+              }
+            }
+          ],
+          "truncated": false,
+          "limit": 64
+        },
+        "relationships": {
+          "source": "USD relationship prim targets; no asset loading",
+          "items": [
+            {
+              "name": "collection:collisionmeshes:excludes",
+              "targets": [],
+              "targets_truncated": false
+            },
+            {
+              "name": "collection:collisionmeshes:includes",
+              "targets": [
+                "/World/Robot/base/collisions"
+              ],
+              "targets_truncated": false
+            }
+          ],
+          "truncated": false
+        }
+      },
+      {
+        "usd_path": "/World/Robot/shoulder/collisions",
+        "usd_type": "Xform",
+        "attributes": {
+          "items": [
+            {
+              "name": "physics:approximation",
+              "authored": true,
+              "value": {
+                "status": "available",
+                "value": "convexDecomposition",
+                "source": "USD attribute Get at default time"
+              }
+            },
+            {
+              "name": "physics:collisionEnabled",
+              "authored": false,
+              "value": {
+                "status": "available",
+                "value": true,
+                "source": "USD attribute Get at default time"
+              }
+            }
+          ],
+          "truncated": false,
+          "limit": 64
+        },
+        "relationships": {
+          "source": "USD relationship prim targets; no asset loading",
+          "items": [
+            {
+              "name": "collection:collisionmeshes:excludes",
+              "targets": [],
+              "targets_truncated": false
+            },
+            {
+              "name": "collection:collisionmeshes:includes",
+              "targets": [
+                "/World/Robot/shoulder/collisions"
+              ],
+              "targets_truncated": false
+            }
+          ],
+          "truncated": false
+        }
+      },
+      {
+        "usd_path": "/World/Robot/upper_arm/collisions",
+        "usd_type": "Xform",
+        "attributes": {
+          "items": [
+            {
+              "name": "physics:approximation",
+              "authored": true,
+              "value": {
+                "status": "available",
+                "value": "convexDecomposition",
+                "source": "USD attribute Get at default time"
+              }
+            },
+            {
+              "name": "physics:collisionEnabled",
+              "authored": false,
+              "value": {
+                "status": "available",
+                "value": true,
+                "source": "USD attribute Get at default time"
+              }
+            }
+          ],
+          "truncated": false,
+          "limit": 64
+        },
+        "relationships": {
+          "source": "USD relationship prim targets; no asset loading",
+          "items": [
+            {
+              "name": "collection:collisionmeshes:excludes",
+              "targets": [],
+              "targets_truncated": false
+            },
+            {
+              "name": "collection:collisionmeshes:includes",
+              "targets": [
+                "/World/Robot/upper_arm/collisions"
+              ],
+              "targets_truncated": false
+            }
+          ],
+          "truncated": false
+        }
+      },
+      {
+        "usd_path": "/World/Robot/lower_arm/collisions",
+        "usd_type": "Xform",
+        "attributes": {
+          "items": [
+            {
+              "name": "physics:approximation",
+              "authored": true,
+              "value": {
+                "status": "available",
+                "value": "convexDecomposition",
+                "source": "USD attribute Get at default time"
+              }
+            },
+            {
+              "name": "physics:collisionEnabled",
+              "authored": false,
+              "value": {
+                "status": "available",
+                "value": true,
+                "source": "USD attribute Get at default time"
+              }
+            }
+          ],
+          "truncated": false,
+          "limit": 64
+        },
+        "relationships": {
+          "source": "USD relationship prim targets; no asset loading",
+          "items": [
+            {
+              "name": "collection:collisionmeshes:excludes",
+              "targets": [],
+              "targets_truncated": false
+            },
+            {
+              "name": "collection:collisionmeshes:includes",
+              "targets": [
+                "/World/Robot/lower_arm/collisions"
+              ],
+              "targets_truncated": false
+            }
+          ],
+          "truncated": false
+        }
+      },
+      {
+        "usd_path": "/World/Robot/wrist/collisions",
+        "usd_type": "Xform",
+        "attributes": {
+          "items": [
+            {
+              "name": "physics:approximation",
+              "authored": true,
+              "value": {
+                "status": "available",
+                "value": "convexDecomposition",
+                "source": "USD attribute Get at default time"
+              }
+            },
+            {
+              "name": "physics:collisionEnabled",
+              "authored": false,
+              "value": {
+                "status": "available",
+                "value": true,
+                "source": "USD attribute Get at default time"
+              }
+            }
+          ],
+          "truncated": false,
+          "limit": 64
+        },
+        "relationships": {
+          "source": "USD relationship prim targets; no asset loading",
+          "items": [
+            {
+              "name": "collection:collisionmeshes:excludes",
+              "targets": [],
+              "targets_truncated": false
+            },
+            {
+              "name": "collection:collisionmeshes:includes",
+              "targets": [
+                "/World/Robot/wrist/collisions"
+              ],
+              "targets_truncated": false
+            }
+          ],
+          "truncated": false
+        }
+      },
+      {
+        "usd_path": "/World/Robot/gripper/collisions",
+        "usd_type": "Xform",
+        "attributes": {
+          "items": [
+            {
+              "name": "physics:approximation",
+              "authored": true,
+              "value": {
+                "status": "available",
+                "value": "convexDecomposition",
+                "source": "USD attribute Get at default time"
+              }
+            },
+            {
+              "name": "physics:collisionEnabled",
+              "authored": false,
+              "value": {
+                "status": "available",
+                "value": true,
+                "source": "USD attribute Get at default time"
+              }
+            }
+          ],
+          "truncated": false,
+          "limit": 64
+        },
+        "relationships": {
+          "source": "USD relationship prim targets; no asset loading",
+          "items": [
+            {
+              "name": "collection:collisionmeshes:excludes",
+              "targets": [],
+              "targets_truncated": false
+            },
+            {
+              "name": "collection:collisionmeshes:includes",
+              "targets": [
+                "/World/Robot/gripper/collisions"
+              ],
+              "targets_truncated": false
+            }
+          ],
+          "truncated": false
+        }
+      },
+      {
+        "usd_path": "/World/Robot/jaw/collisions",
+        "usd_type": "Xform",
+        "attributes": {
+          "items": [
+            {
+              "name": "physics:approximation",
+              "authored": true,
+              "value": {
+                "status": "available",
+                "value": "convexDecomposition",
+                "source": "USD attribute Get at default time"
+              }
+            },
+            {
+              "name": "physics:collisionEnabled",
+              "authored": false,
+              "value": {
+                "status": "available",
+                "value": true,
+                "source": "USD attribute Get at default time"
+              }
+            }
+          ],
+          "truncated": false,
+          "limit": 64
+        },
+        "relationships": {
+          "source": "USD relationship prim targets; no asset loading",
+          "items": [
+            {
+              "name": "collection:collisionmeshes:excludes",
+              "targets": [],
+              "targets_truncated": false
+            },
+            {
+              "name": "collection:collisionmeshes:includes",
+              "targets": [
+                "/World/Robot/jaw/collisions"
+              ],
+              "targets_truncated": false
+            }
+          ],
+          "truncated": false
+        }
+      }
+    ],
+    "groups": [],
+    "validation": "authored/composed metadata only; contacts, collision correctness and mesh geometry not verified",
+    "filter_coverage": "selected authored relationship targets only; effective pair filtering and group membership expansion unverified",
+    "traversal_includes_instance_proxies": false,
+    "effective_cooked_shapes": null,
+    "contact_response_verified": false,
+    "windows_reported_proxy_mesh_count": 17,
+    "windows_proxy_mesh_count_provenance": "user-supplied Windows offline handoff; not independently verified via MCP"
+  },
+  "calibration_gate": {
+    "status": "deferred",
+    "user_instruction": "No play, step, reset, move_joints or IK yet; separate explicit approval required for bounded calibration",
+    "next_dependency": "verify effective collision shapes/filtering and review a bounded calibration procedure",
+    "executable_probe_policy_created": false
+  }
+}

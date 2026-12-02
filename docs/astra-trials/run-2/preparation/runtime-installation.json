@@ -1,0 +1,36 @@
+{
+  "python": "3.11.9",
+  "packages": {
+    "isaacsim": "5.1.0.0",
+    "isaaclab": "0.54.2",
+    "isaaclab_assets": "0.2.4",
+    "isaaclab_tasks": "0.11.12",
+    "so101_bench": "0.1.0",
+    "torch": "2.7.0+cu128",
+    "torchvision": "0.22.0+cu128",
+    "gymnasium": "1.2.1",
+    "numpy": "1.26.0",
+    "Pillow": "11.3.0",
+    "fastapi": "0.115.7",
+    "starlette": "0.45.3",
+    "packaging": "23.0",
+    "pytest": "8.4.2"
+  },
+  "recorded_at_utc": "2026-11-18T18:52:19.833160+00:00",
+  "python_executable": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\.sim-env\\Scripts\\python.exe",
+  "torch_cuda_build_definition": [
+    "cuda: Optional[str] = '12.8'"
+  ],
+  "torch_or_isaac_imported": false,
+  "simulator_started": false,
+  "pip_check_exit_code": 1,
+  "pip_check_raw": "isaaclab 0.54.2 has requirement starlette==0.49.1, but you have starlette 0.45.3.\n",
+  "documented_dependency_exception": {
+    "issue": "https://github.com/isaac-sim/IsaacLab/issues/4367",
+    "reason": "IsaacLab livestream Starlette pin conflicts with IsaacSim5.1 kernel/FastAPI pin",
+    "headless_profile": "FastAPI0.115.7/Starlette0.45.3; Lab source and metadata remain unmodified",
+    "clean_pip_check_claimed": false
+  },
+  "actual_import_render_verified": false,
+  "checkpoint_loaded": false
+}

@@ -1,0 +1,12 @@
+{
+  "status": "historical_architecture_only_not_run2_loaded_proof",
+  "architecture_path": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-1\\2026-11-17_G05\\runner-01\\service\\architecture.json",
+  "unique_parameter_values": 858662985,
+  "proposed_fraction": {
+    "numerator": 1,
+    "denominator": 5000
+  },
+  "illustrative_floor_allowance": 171732,
+  "new_checkpoint_must_be_recounted": true,
+  "enforcement_enabled": false
+}

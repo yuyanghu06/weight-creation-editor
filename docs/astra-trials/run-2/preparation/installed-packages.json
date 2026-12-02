@@ -1,0 +1,670 @@
+[
+  {
+    "name": "absl-py",
+    "version": "2.5.1"
+  },
+  {
+    "name": "aioboto3",
+    "version": "15.1.0"
+  },
+  {
+    "name": "aiobotocore",
+    "version": "2.24.0"
+  },
+  {
+    "name": "aiodns",
+    "version": "3.1.1"
+  },
+  {
+    "name": "aiofiles",
+    "version": "23.2.1"
+  },
+  {
+    "name": "aiohappyeyeballs",
+    "version": "2.4.4"
+  },
+  {
+    "name": "aiohttp",
+    "version": "3.11.11"
+  },
+  {
+    "name": "aioitertools",
+    "version": "0.11.0"
+  },
+  {
+    "name": "aiosignal",
+    "version": "1.3.2"
+  },
+  {
+    "name": "annotated-types",
+    "version": "0.8.0"
+  },
+  {
+    "name": "anyio",
+    "version": "4.14.2"
+  },
+  {
+    "name": "asteval",
+    "version": "1.0.6"
+  },
+  {
+    "name": "async-timeout",
+    "version": "5.0.1"
+  },
+  {
+    "name": "attrs",
+    "version": "25.1.0"
+  },
+  {
+    "name": "awscrt",
+    "version": "0.23.8"
+  },
+  {
+    "name": "azure-core",
+    "version": "1.28.0"
+  },
+  {
+    "name": "azure-identity",
+    "version": "1.13.0"
+  },
+  {
+    "name": "azure-storage-blob",
+    "version": "12.17.0"
+  },
+  {
+    "name": "boto3",
+    "version": "1.39.11"
+  },
+  {
+    "name": "botocore",
+    "version": "1.39.11"
+  },
+  {
+    "name": "certifi",
+    "version": "2026.10.23"
+  },
+  {
+    "name": "cffi",
+    "version": "2.1.1"
+  },
+  {
+    "name": "charset-normalizer",
+    "version": "3.3.2"
+  },
+  {
+    "name": "click",
+    "version": "8.1.7"
+  },
+  {
+    "name": "cloudpickle",
+    "version": "3.1.3"
+  },
+  {
+    "name": "colorama",
+    "version": "0.4.6"
+  },
+  {
+    "name": "contourpy",
+    "version": "1.3.1"
+  },
+  {
+    "name": "coverage",
+    "version": "7.4.4"
+  },
+  {
+    "name": "cryptography",
+    "version": "44.0.0"
+  },
+  {
+    "name": "cycler",
+    "version": "0.11.0"
+  },
+  {
+    "name": "einops",
+    "version": "0.8.2"
+  },
+  {
+    "name": "Farama-Notifications",
+    "version": "0.0.6"
+  },
+  {
+    "name": "fastapi",
+    "version": "0.115.7"
+  },
+  {
+    "name": "filelock",
+    "version": "3.13.1"
+  },
+  {
+    "name": "flaky",
+    "version": "3.8.1"
+  },
+  {
+    "name": "flatdict",
+    "version": "4.0.1"
+  },
+  {
+    "name": "fonttools",
+    "version": "4.55.3"
+  },
+  {
+    "name": "frozenlist",
+    "version": "1.5.0"
+  },
+  {
+    "name": "fsspec",
+    "version": "2024.6.1"
+  },
+  {
+    "name": "grpcio",
+    "version": "1.85.3"
+  },
+  {
+    "name": "gunicorn",
+    "version": "23.0.0"
+  },
+  {
+    "name": "gymnasium",
+    "version": "1.2.1"
+  },
+  {
+    "name": "h11",
+    "version": "0.16.0"
+  },
+  {
+    "name": "hidapi",
+    "version": "0.14.0.post2"
+  },
+  {
+    "name": "httptools",
+    "version": "0.6.1"
+  },
+  {
+    "name": "huggingface_hub",
+    "version": "0.36.2"
+  },
+  {
+    "name": "idna",
+    "version": "3.10"
+  },
+  {
+    "name": "idna-ssl",
+    "version": "1.1.0"
+  },
+  {
+    "name": "imageio",
+    "version": "2.37.0"
+  },
+  {
+    "name": "iniconfig",
+    "version": "2.3.1"
+  },
+  {
+    "name": "isaaclab",
+    "version": "0.54.2",
+    "editable_project_location": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\vendor\\IsaacLab\\source\\isaaclab"
+  },
+  {
+    "name": "isaaclab_assets",
+    "version": "0.2.4",
+    "editable_project_location": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\vendor\\IsaacLab\\source\\isaaclab_assets"
+  },
+  {
+    "name": "isaaclab_tasks",
+    "version": "0.11.12",
+    "editable_project_location": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\vendor\\IsaacLab\\source\\isaaclab_tasks"
+  },
+  {
+    "name": "isaacsim",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-app",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-asset",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-benchmark",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-code-editor",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-core",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-cortex",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-example",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-extscache-kit",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-extscache-kit-sdk",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-extscache-physics",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-gui",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-kernel",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-replicator",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-rl",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-robot",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-robot-motion",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-robot-setup",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-ros1",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-ros2",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-sensor",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-storage",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-template",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-test",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isaacsim-utils",
+    "version": "5.1.0.0"
+  },
+  {
+    "name": "isodate",
+    "version": "0.6.1"
+  },
+  {
+    "name": "Jinja2",
+    "version": "3.1.6"
+  },
+  {
+    "name": "jmespath",
+    "version": "1.0.1"
+  },
+  {
+    "name": "junitparser",
+    "version": "5.0.3"
+  },
+  {
+    "name": "kiwisolver",
+    "version": "1.4.4"
+  },
+  {
+    "name": "llvmlite",
+    "version": "0.42.0"
+  },
+  {
+    "name": "Markdown",
+    "version": "3.11.3"
+  },
+  {
+    "name": "MarkupSafe",
+    "version": "2.1.3"
+  },
+  {
+    "name": "matplotlib",
+    "version": "3.10.3"
+  },
+  {
+    "name": "ml_dtypes",
+    "version": "0.5.4"
+  },
+  {
+    "name": "mpmath",
+    "version": "1.3.0"
+  },
+  {
+    "name": "msal",
+    "version": "1.27.0"
+  },
+  {
+    "name": "msal-extensions",
+    "version": "1.0.0"
+  },
+  {
+    "name": "msgpack",
+    "version": "1.2.4"
+  },
+  {
+    "name": "multidict",
+    "version": "6.1.0"
+  },
+  {
+    "name": "nest-asyncio",
+    "version": "1.5.6"
+  },
+  {
+    "name": "networkx",
+    "version": "3.3"
+  },
+  {
+    "name": "numba",
+    "version": "0.59.1"
+  },
+  {
+    "name": "numpy",
+    "version": "1.26.0"
+  },
+  {
+    "name": "oauthlib",
+    "version": "3.2.2"
+  },
+  {
+    "name": "onnx",
+    "version": "1.23.2"
+  },
+  {
+    "name": "opencv-python-headless",
+    "version": "4.11.0.86"
+  },
+  {
+    "name": "osqp",
+    "version": "0.6.7.post3"
+  },
+  {
+    "name": "packaging",
+    "version": "23.0"
+  },
+  {
+    "name": "pillow",
+    "version": "11.3.0"
+  },
+  {
+    "name": "Pint",
+    "version": "0.20.1"
+  },
+  {
+    "name": "pip",
+    "version": "26.3"
+  },
+  {
+    "name": "pluggy",
+    "version": "1.7.0"
+  },
+  {
+    "name": "portalocker",
+    "version": "2.7.0"
+  },
+  {
+    "name": "prettytable",
+    "version": "3.3.0"
+  },
+  {
+    "name": "propcache",
+    "version": "0.2.1"
+  },
+  {
+    "name": "protobuf",
+    "version": "7.36.2"
+  },
+  {
+    "name": "psutil",
+    "version": "5.9.8"
+  },
+  {
+    "name": "pycares",
+    "version": "4.8.0"
+  },
+  {
+    "name": "pycparser",
+    "version": "3.12"
+  },
+  {
+    "name": "pydantic",
+    "version": "2.11.10"
+  },
+  {
+    "name": "pydantic_core",
+    "version": "2.33.2"
+  },
+  {
+    "name": "pyglet",
+    "version": "1.5.31"
+  },
+  {
+    "name": "Pygments",
+    "version": "2.21.0"
+  },
+  {
+    "name": "PyJWT",
+    "version": "2.15.1"
+  },
+  {
+    "name": "pyparsing",
+    "version": "3.0.9"
+  },
+  {
+    "name": "pyperclip",
+    "version": "1.8.0"
+  },
+  {
+    "name": "pypng",
+    "version": "0.20220715.0"
+  },
+  {
+    "name": "pytest",
+    "version": "8.4.2"
+  },
+  {
+    "name": "pytest-mock",
+    "version": "3.17.0"
+  },
+  {
+    "name": "python-dateutil",
+    "version": "2.9.0.post0"
+  },
+  {
+    "name": "python-multipart",
+    "version": "0.0.20"
+  },
+  {
+    "name": "pytz",
+    "version": "2024.1"
+  },
+  {
+    "name": "pywin32",
+    "version": "306"
+  },
+  {
+    "name": "PyYAML",
+    "version": "6.0.2"
+  },
+  {
+    "name": "pyzmq",
+    "version": "27.3.0"
+  },
+  {
+    "name": "qdldl",
+    "version": "0.1.7.post5"
+  },
+  {
+    "name": "qrcode",
+    "version": "7.4.2"
+  },
+  {
+    "name": "regex",
+    "version": "2026.11.19"
+  },
+  {
+    "name": "requests",
+    "version": "2.32.3"
+  },
+  {
+    "name": "requests-oauthlib",
+    "version": "1.3.1"
+  },
+  {
+    "name": "Rtree",
+    "version": "1.3.0"
+  },
+  {
+    "name": "s3transfer",
+    "version": "0.13.1"
+  },
+  {
+    "name": "safetensors",
+    "version": "0.8.0"
+  },
+  {
+    "name": "scipy",
+    "version": "1.15.3"
+  },
+  {
+    "name": "sentry-sdk",
+    "version": "2.29.1"
+  },
+  {
+    "name": "setuptools",
+    "version": "65.5.0"
+  },
+  {
+    "name": "six",
+    "version": "1.17.0"
+  },
+  {
+    "name": "so101_bench",
+    "version": "0.1.0",
+    "editable_project_location": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\vendor\\so101_bench\\source\\so101_bench"
+  },
+  {
+    "name": "starlette",
+    "version": "0.45.3"
+  },
+  {
+    "name": "sympy",
+    "version": "1.13.3"
+  },
+  {
+    "name": "tensorboard",
+    "version": "2.21.0"
+  },
+  {
+    "name": "tensorboard-data-server",
+    "version": "0.7.2"
+  },
+  {
+    "name": "tokenizers",
+    "version": "0.22.2"
+  },
+  {
+    "name": "toml",
+    "version": "0.10.2"
+  },
+  {
+    "name": "torch",
+    "version": "2.7.0+cu128"
+  },
+  {
+    "name": "torchaudio",
+    "version": "2.7.0"
+  },
+  {
+    "name": "torchvision",
+    "version": "0.22.0+cu128"
+  },
+  {
+    "name": "tornado",
+    "version": "6.5.1"
+  },
+  {
+    "name": "tqdm",
+    "version": "4.70.1"
+  },
+  {
+    "name": "transformers",
+    "version": "4.57.6"
+  },
+  {
+    "name": "trimesh",
+    "version": "4.5.1"
+  },
+  {
+    "name": "typing_extensions",
+    "version": "4.12.2"
+  },
+  {
+    "name": "typing-inspection",
+    "version": "0.4.2"
+  },
+  {
+    "name": "urllib3",
+    "version": "2.8.0"
+  },
+  {
+    "name": "uvicorn",
+    "version": "0.29.0"
+  },
+  {
+    "name": "warp-lang",
+    "version": "1.19.0"
+  },
+  {
+    "name": "watchdog",
+    "version": "4.0.0"
+  },
+  {
+    "name": "wcwidth",
+    "version": "0.9.4"
+  },
+  {
+    "name": "websockets",
+    "version": "12.0"
+  },
+  {
+    "name": "Werkzeug",
+    "version": "3.1.9"
+  },
+  {
+    "name": "wrapt",
+    "version": "1.16.0"
+  },
+  {
+    "name": "yarl",
+    "version": "1.18.3"
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "recorded_at_utc": "2026-11-18T18:26:42.059526+00:00",
+  "status": "approved_policy_and_two_layer_workflow_pending_final_implementation_verification",
+  "approved_edit_allowance": {
+    "schema_version": 1,
+    "fraction_numerator": 1,
+    "fraction_denominator": 5000,
+    "counting_rule": "current_differences_from_original_checkpoint",
+    "scope": "ordinary-language-block-parameters",
+    "store": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\weight-allowance",
+    "adapters_editable": false,
+    "movement_head_editable": false,
+    "original_checkpoint_bound_on_load": true,
+    "approval": {
+      "date": "2026-11-18",
+      "source": "Explicit user answers in this conversation",
+      "counting_answer": "Only weights that currently differ from the original checkpoint; restoring one frees a slot",
+      "scope_answer": "Ordinary language-block weights only; keep adapters and movement output fixed"
+    },
+    "layer_selection": {
+      "required": true,
+      "diagnostic_trial_ids": [
+        11,
+        12,
+        57,
+        59,
+        102
+      ],
+      "editable_layer_count": 2,
+      "selected_layers": null,
+      "selection_manifest_ref": null,
+      "scope_lifetime": "whole_run2_batch",
+      "basis": "five_unedited_baseline_experiments_and_native_astra_analysis"
+    }
+  },
+  "actual_unique_parameter_count": null,
+  "actual_max_changed_scalars": null,
+  "historical_illustration_only": {
+    "unique_parameters": 858662985,
+    "max_changed_scalars": 171732
+  },
+  "actual_checkpoint_must_be_recounted": true,
+  "mlp_down_proj_is_priority_not_extra_scope_restriction": true,
+  "other_experiment_budgets_selected": false,
+  "two_layer_investigation_approval": {
+    "recorded_at_utc": "2026-11-18T18:49:21.874982+00:00",
+    "user_instructions": [
+      "investigate first by running 5 experiments if any layers had more correlation behind action failures",
+      "then limit itself to editing 2 layers"
+    ],
+    "selected_pair_not_yet_chosen": true,
+    "no_diagnostic_run_started": true
+  }
+}

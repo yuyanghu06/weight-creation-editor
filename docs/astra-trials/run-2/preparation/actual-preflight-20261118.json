@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "live_scene_started": false,
+  "model_loaded": false,
+  "training_changed": false,
+  "source": {
+    "verified": true,
+    "files": 548,
+    "root": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\vendor\\so101_bench",
+    "manifest_sha256": "133a9c597f781ef0705dbe349bf627e85f1bdd68f82937edf383607639b15125",
+    "commit": "470e09e2b66658049e1248378f20ce39bd134ad6"
+  },
+  "assets": {
+    "verified": true,
+    "files": 926,
+    "root": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\vendor\\so101_bench\\source\\so101_bench\\so101_bench\\assets",
+    "manifest_sha256": "a206a359d3f48ca1b611887f1acd96f5b33b56db44b22a06d875bef870dd6fae",
+    "commit": null
+  },
+  "isaaclab_source": {
+    "verified": true,
+    "files": 1986,
+    "root": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\vendor\\IsaacLab",
+    "manifest_sha256": "271f5eed6890752e3fa59cde0f0992c3b7da0ab3eb4461b95e3d7ce36cc0ec49",
+    "commit": "37ddf626871758333d6ed89cf64ad702aef127d0",
+    "release": "v2.3.2",
+    "package_versions": {
+      "isaaclab": "0.54.2",
+      "isaaclab_assets": "0.2.4",
+      "isaaclab_tasks": "0.11.12"
+    }
+  },
+  "trials": {
+    "verified": true,
+    "trial_ids": [
+      11,
+      12,
+      57,
+      59,
+      102
+    ]
+  },
+  "runtime": {
+    "versions": {
+      "isaacsim": "5.1.0.0",
+      "isaaclab": "0.54.2",
+      "isaaclab_assets": "0.2.4",
+      "isaaclab_tasks": "0.11.12",
+      "torch": "2.7.0+cu128",
+      "gymnasium": "1.2.1",
+      "numpy": "1.26.0",
+      "Pillow": "11.3.0"
+    },
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "executable": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\.sim-env\\Scripts\\python.exe",
+    "missing_dependencies": [],
+    "verified": true
+  },
+  "gpu": {
+    "available": true,
+    "memory_mib_raw": "NVIDIA GeForce RTX 5060 Ti, 16311, 15938, 113",
+    "compute_processes_raw": "25472, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\CrossDeviceResume.exe, [N/A]\n29700, C:\\Windows\\explorer.exe, [N/A]\n18000, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\SearchHost.exe, [N/A]\n36756, C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe, [N/A]\n24156, C:\\Windows\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\\ShellExperienceHost.exe, [N/A]\n14520, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\157.0.4341.46\\msedgewebview2.exe, [N/A]\n2740, C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.26092.119.0_x64__8wekyb3d8bbwe\\PhoneExperienceHost.exe, [N/A]\n22576, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\TextInputHost.exe, [N/A]\n28900, C:\\Program Files\\Parsec\\parsecd.exe, [N/A]\n11868, C:\\Program Files\\WindowsApps\\Microsoft.GamingApp_2612.1001.25.0_x64__8wekyb3d8bbwe\\XboxPcTray.exe, [N/A]\n33184, C:\\Windows\\System32\\ApplicationFrameHost.exe, [N/A]\n24056, C:\\Program Files\\Adobe\\Adobe Creative Cloud\\ACC\\Creative Cloud UI Helper.exe, [N/A]\n24936, C:\\Program Files\\WindowsApps\\MicrosoftWindows.Client.WebExperience_526.21100.40.0_x64__cw5n1h2txyewy\\WidgetBoard.exe, [N/A]\n8160, C:\\Program Files\\WindowsApps\\Microsoft.Edge.GameAssist_1.0.4019.0_x64__8wekyb3d8bbwe\\EdgeGameAssist.exe, [N/A]\n26024, C:\\Program Files\\WindowsApps\\SpotifyAB.SpotifyMusic_1.309.2055.0_x64__zpdnekdrzrea0\\SpotifyXboxGamebarWebView.exe, [N/A]\n30080, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\157.0.4341.46\\msedgewebview2.exe, [N/A]\n14292, C:\\Windows\\System32\\ShellHost.exe, [N/A]\n23492, C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1111.2228.0_x64__2p2nqsd0c76g0\\app\\resources\\cua_node\\bin\\node_modules\\@oai\\sky\\bin\\windows\\swift\\x64\\codex-computer-use-swift.exe, [N/A]\n20312, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe, [N/A]\n45836, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe, [N/A]\n33828, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\157.0.4341.46\\msedgewebview2.exe, [N/A]\n48904, C:\\Program Files (x86)\\Steam\\bin\\cef\\cef.win64\\steamwebhelper.exe, [N/A]\n24412, C:\\Program Files (x86)\\Steam\\steam.exe, [N/A]\n20432, C:\\Windows\\ImmersiveControlPanel\\SystemSettings.exe, [N/A]\n56784, C:\\Users\\Yuyang Hu\\AppData\\Local\\Discord\\app-1.0.9268\\Discord.exe, [N/A]\n56304, C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1111.2228.0_x64__2p2nqsd0c76g0\\app\\ChatGPT.exe, [N/A]\n9272, C:\\Users\\Yuyang Hu\\AppData\\Local\\Programs\\Python\\Python312\\python.exe, [N/A]\n44820, C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe, [N/A]",
+    "combined_fit_tested": false,
+    "existing_processes_changed": false
+  },
+  "edit_allowance": {
+    "configured": true,
+    "fraction_numerator": 1,
+    "fraction_denominator": 5000,
+    "counting_rule": "current_differences_from_original_checkpoint",
+    "scope": "ordinary-language-block-parameters",
+    "store": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\weight-allowance",
+    "layer_selection": {
+      "required": true,
+      "diagnostic_trial_ids": [
+        11,
+        12,
+        57,
+        59,
+        102
+      ],
+      "editable_layer_count": 2,
+      "selected_layers": null,
+      "selection_manifest_ref": null,
+      "scope_lifetime": "whole_run2_batch",
+      "basis": "five_unedited_baseline_experiments_and_native_astra_analysis"
+    },
+    "actual_layer_selection_audited": false,
+    "actual_unique_model_scalar_count": null,
+    "actual_maximum_changed_scalars": null,
+    "actual_model_audited": false
+  },
+  "checkpoint": {
+    "verified": false,
+    "reason": "Delivered reasoning checkpoint path/hash is unbound"
+  },
+  "unbound_run_choices": [
+    "experiment_limits",
+    "inference"
+  ],
+  "scene_preparation_ready": true,
+  "live_run_ready": false,
+  "remaining_actual_checks": [
+    "Official scene import/reset/render and actual USD dependency resolution",
+    "Combined simulator/Qwen GPU fit without disturbing the separate training process",
+    "Delivered checkpoint actual load/reload",
+    "Explicit Run 2 inference/run choices and a separate live-start request"
+  ]
+}

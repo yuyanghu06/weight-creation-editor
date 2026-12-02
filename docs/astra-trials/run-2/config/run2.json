@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "selected_trial_ids": [
+    11,
+    12,
+    57,
+    59,
+    102
+  ],
+  "simulator": {
+    "isaaclab_root": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\vendor\\IsaacLab",
+    "isaac_sim_root": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\.sim-env\\Lib\\site-packages\\isaacsim",
+    "python_executable": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\.sim-env\\Scripts\\python.exe",
+    "expected_isaac_sim_version": "5.1",
+    "expected_isaaclab_version": "0.54.2",
+    "device": "cuda:0",
+    "headless": true,
+    "isaaclab_release": "v2.3.2",
+    "isaaclab_source_manifest_ref": {
+      "path": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\preparation\\isaaclab-source-manifest.json",
+      "sha256": "271f5eed6890752e3fa59cde0f0992c3b7da0ab3eb4461b95e3d7ce36cc0ec49"
+    },
+    "session_directory": null
+  },
+  "checkpoint": null,
+  "manual_refs": [
+    {
+      "path": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\manual\\body-manual.v0.1.json",
+      "sha256": "ff56bd62bdb57cccec8b874e489cf5d32dfd832f6e3d871671997f935ba425fc"
+    },
+    {
+      "path": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\manual\\so101-body-manual.md",
+      "sha256": "bfe3af5eea6baa24fa9a7a6b40c9ecfe37578ddd3e483c08f50b6ca3aaa002ec"
+    },
+    {
+      "path": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\manual\\so101-control-primitives.md",
+      "sha256": "991dda6eb7f22c48474cdbc796e42bc82d246802f629929bc71ad23dae7f5cfa"
+    }
+  ],
+  "output_directory": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\records",
+  "experiment_limits": {
+    "python_executions": 300,
+    "model_tests": 50,
+    "wall_seconds": 3600
+  },
+  "edit_allowance": {
+    "schema_version": 1,
+    "fraction_numerator": 1,
+    "fraction_denominator": 5000,
+    "counting_rule": "current_differences_from_original_checkpoint",
+    "scope": "ordinary-language-block-parameters",
+    "store": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\weight-allowance",
+    "adapters_editable": false,
+    "movement_head_editable": false,
+    "original_checkpoint_bound_on_load": true,
+    "approval": {
+      "date": "2026-11-18",
+      "source": "Explicit user answers in this conversation",
+      "counting_answer": "Only weights that currently differ from the original checkpoint; restoring one frees a slot",
+      "scope_answer": "Ordinary language-block weights only; keep adapters and movement output fixed"
+    },
+    "layer_selection": {
+      "required": true,
+      "diagnostic_trial_ids": [
+        11,
+        12,
+        57,
+        59,
+        102
+      ],
+      "editable_layer_count": 2,
+      "selected_layers": null,
+      "selection_manifest_ref": null,
+      "scope_lifetime": "whole_run2_batch",
+      "basis": "five_unedited_baseline_experiments_and_native_astra_analysis"
+    },
+    "require_edit_evidence": true
+  },
+  "benchmark": {
+    "repository_root": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\vendor\\so101_bench",
+    "commit": "470e09e2b66658049e1248378f20ce39bd134ad6",
+    "episodes_jsonl": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\vendor\\so101_bench\\tasks\\val_set.jsonl",
+    "layouts_jsonl": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\vendor\\so101_bench\\tasks\\layouts\\val_set_layouts.jsonl",
+    "source_manifest_ref": {
+      "path": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\preparation\\benchmark-source-manifest.json",
+      "sha256": "133a9c597f781ef0705dbe349bf627e85f1bdd68f82937edf383607639b15125"
+    },
+    "assets_root": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\vendor\\so101_bench\\source\\so101_bench\\so101_bench\\assets\\usd",
+    "asset_manifest_ref": {
+      "path": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\preparation\\benchmark-asset-manifest.json",
+      "sha256": "a206a359d3f48ca1b611887f1acd96f5b33b56db44b22a06d875bef870dd6fae"
+    },
+    "selected_trials_ref": {
+      "path": "C:\\Users\\Yuyang Hu\\Documents\\qwen-800m-robot\\docs\\astra-trials\\run-2\\config\\selected-public-trials.json",
+      "sha256": "088fa9fa50a0cfa0b2e6b9f3cc32d84b9c61379dbed266d3bcbfb1f644523113"
+    }
+  },
+  "scene_refs": [
+    {
+      "path": "docs/astra-trials/run-2/config/scenes/trial-11.json",
+      "sha256": "ece5771af840d47a18437b076a5467cf9cce618da66572174532f30e08e12b61"
+    },
+    {
+      "path": "docs/astra-trials/run-2/config/scenes/trial-12.json",
+      "sha256": "ca768b780f9f6571fc6dfdcd621fe899922a24435ffe7c4c1794f0b0bdc53448"
+    },
+    {
+      "path": "docs/astra-trials/run-2/config/scenes/trial-57.json",
+      "sha256": "0d09245afef3c1983a22e292640a90799c9ed5bec21d216ab803a565d8b503d8"
+    },
+    {
+      "path": "docs/astra-trials/run-2/config/scenes/trial-59.json",
+      "sha256": "440d95041627ddf33e82be16cfdb69a9aa199ba422931a622bbc290a4d40a8f6"
+    },
+    {
+      "path": "docs/astra-trials/run-2/config/scenes/trial-102.json",
+      "sha256": "f45a08fb0646bbe5bf6f4cdf21c6525e5a1e10ba7f87ff6cc095224314309429"
+    }
+  ]
+}

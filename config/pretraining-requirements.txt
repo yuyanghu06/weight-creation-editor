@@ -1,0 +1,6 @@
+# Use only the project-local environment at data/pretraining/env.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+transformers==5.22.2
+peft==0.21.2
