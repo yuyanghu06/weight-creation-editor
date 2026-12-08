@@ -97,11 +97,54 @@ simulator paused and remain eligible for Astra's stop. The official evaluator
 can end the trial while a target is pending. See the
 [trial guide](trials/info.md) for saved evidence and stop behavior.
 
-Use serve-controller with --resume and the same config, encoder snapshot and
-runner directory to recover saved versions and trial records. An unconfirmed
-motion or an interrupted trial without a result requires a different verified
-Isaac session before movement. The old serve command runs the earlier Qwen
-study.
+Set `allow_stall_recovery` to `true` on `run_trial` to use the recovery mode
+approved for the Sol study. Use `stall_tolerance_radians: 0.00003` for the
+approved measurement tolerance. If changes across two consecutive confirmed
+native movement replies for the same unreached target are within that
+value for all six joints, the controller gets the latest frames and joint
+angles for a new decision. The result links both replies for each stall.
+
+Use serve-controller with --resume and the same config and runner directory
+to recover saved versions and trial records. If the encoder files moved, pass
+the new directory with --encoder-snapshot. The retained tensors, model config,
+processor files and runtime must still match the saved study. This also supports
+an encoder-only copy of the same tensors. An unconfirmed motion or an interrupted
+trial without a result requires a different verified Isaac session before movement.
+The old serve command runs the earlier Qwen study.
+
+## Sol demonstration and fitting
+
+The movement agent uses `python -B -m src.astra_loop.sol_demonstration` with
+`--session-directory` for the live direct Isaac worker and `--directory` for
+one fresh demonstration. Call `start --config CONFIG --trial-id 11`, then
+`move --targets PAN LIFT ELBOW WRIST_FLEX WRIST_ROLL GRIPPER --steps N`
+with six absolute angles in radians and a step window chosen by the agent.
+The call replies with measured joints and both camera file references. Use
+`finish` to request official scoring if the benchmark has yet to end. The
+tool sends commands as they are called and writes receipts for review. Each
+movement record pairs the prior observation with the confirmed command and
+the measured positions at each simulator step.
+
+The call returns sooner if the arm reaches the target. If it runs out of
+steps first, the recording marks an early-ended hold and the agent can
+check the latest pose and both camera views. Use `--hold-exactly` for a
+deliberate hold for all the chosen steps, subject to official trial end.
+Use `--stop-on-stall --stall-tolerance-radians 0.00003` when gathering an
+example for an autonomous trial with recovery enabled. It returns on the
+same confirmed stall condition and records the original target and joint trace.
+
+The weight agent uses the [new study's fixed layout](../../milestones/sol-demonstration-pretraining-20261202/info.md)
+to author a fresh version. Run `python -B -m src.astra_loop.sol_pretrain --help`
+for the fitter. Give it the existing controller version store, the exact
+authored base, the sealed demonstration and fitting settings. Set `author_model`
+to `gpt-6.2-sol` on `create_controller` and `edit_controller` to record the
+author in the version. The fitter saves a new
+version with before/after errors, the demonstration identity, and the exact
+parent. With `--include-held-actions`, an early-ended hold teaches the arm
+to aim for its last measured pose. Its original requested target remains in
+the trace. The policy can reach the measured pose at a different step than
+the demonstrator did. Run the fitted version via `run_trial`, then use
+`edit_controller` to create and compare the next version.
 
 ## CubeTacToe Scene 11 comparison
 

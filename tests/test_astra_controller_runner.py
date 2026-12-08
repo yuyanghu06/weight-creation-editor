@@ -55,6 +55,8 @@ class DisposableIsaac:
         self.trial_id = None
         self.angles = list(INITIAL_ANGLES)
         self.targets = []
+        self.first_move_partial_steps = 1
+        self.partial_shoulder_change = 0.0
         self.recording = None
         self.stop_sources = []
         self.step_started = Event()
@@ -97,7 +99,8 @@ class DisposableIsaac:
             if not self.step_may_finish.wait(timeout=5):
                 raise RuntimeError("The test did not release the disposable worker")
         self.targets.append(list(targets))
-        self.angles = ([.25, *targets[1:]] if len(self.targets) == 1 else list(targets))
+        shoulder = .25 + (len(self.targets) - 1) * self.partial_shoulder_change
+        self.angles = ([shoulder, *targets[1:]] if len(self.targets) <= self.first_move_partial_steps else list(targets))
         result = self.observe()
         if self.recording is not None:
             self.recording.capture(lambda: result["images"])
@@ -177,13 +180,15 @@ class ControllerRunnerTests(unittest.TestCase):
             "version_id": "authored", "architecture": TEST_ARCHITECTURE, "weights_ref": reference(path),
         })
 
-    def start_trial(self, run_id="trial-one", version_id="authored"):
+    def start_trial(self, run_id="trial-one", version_id="authored", **settings):
         arguments = {
             "run_id": run_id, "trial_id": 11, "version_id": version_id,
             "instruction": "Use this exact instruction.", "arrival_tolerance_radians": .001,
+            **settings,
         }
-        accepted = self.call("run_trial", arguments, request_id="start")
-        self.assertEqual(self.call("run_trial", arguments, request_id="start"), accepted)
+        request_id = f"start-{run_id}"
+        accepted = self.call("run_trial", arguments, request_id=request_id)
+        self.assertEqual(self.call("run_trial", arguments, request_id=request_id), accepted)
         return accepted
 
     def finish_trial(self, run_id="trial-one"):
@@ -225,6 +230,94 @@ class ControllerRunnerTests(unittest.TestCase):
         first_pair = checked_reference(result["camera_recording"]["start_ref"]).parent / "frames" / "00000000"
         self.assertTrue((first_pair / "scene.png").is_file())
         self.assertTrue((first_pair / "wrist.png").is_file())
+
+    def test_opted_in_stall_gives_controller_the_latest_frames_and_angles(self):
+        self.prepare_controller()
+        self.backend.first_move_partial_steps = 2
+        retreat = [.375, *TARGETS[1:]]
+        policy = iter([torch.tensor([*TARGETS, -1., -1.]), torch.tensor([*retreat, -1., -1.]),
+                       torch.tensor([*retreat, -1., 1.])])
+        with patch.object(self.runner.store, "materialize", return_value=lambda *_: next(policy)):
+            admission = self.start_trial(allow_stall_recovery=True)
+            result = self.finish_trial()
+
+        self.assertTrue(admission["allow_stall_recovery"])
+        self.assertTrue(result["allow_stall_recovery"])
+        self.assertEqual(self.backend.targets, [TARGETS, TARGETS, retreat])
+        self.assertEqual(result["end_source"], "controller_stop")
+        event, = result["stall_events"]
+        self.assertEqual(read_json(checked_reference(event["ref"])),
+                         {key: value for key, value in event.items() if key != "ref"})
+        self.assertEqual((event["decision"], event["after_native_steps"]), (1, 2))
+        self.assertEqual(event["measured_joint_angles_radians"], [.25, *TARGETS[1:]])
+        self.assertEqual(event["stall_tolerance_radians"], 0.0)
+        self.assertEqual(event["absolute_joint_changes_radians"], [0.0] * 6)
+        self.assertEqual(event["absolute_targets_radians"], TARGETS)
+        self.assertEqual(event["absolute_joint_errors_radians"], [.25, 0, 0, 0, 0, 0])
+        previous, latest = [read_json(checked_reference(ref)) for ref in event["simulator_reply_refs"]]
+        self.assertEqual([step["method"] for step in (previous, latest)], ["step_absolute", "step_absolute"])
+        self.assertEqual([step["arguments"]["targets"] for step in (previous, latest)], [TARGETS, TARGETS])
+        first, recovery, _ = [read_json(checked_reference(ref)) for ref in result["decision_refs"]]
+        self.assertEqual(recovery["simulator_reply_ref"], event["simulator_reply_refs"][1])
+        self.assertGreater(recovery["observation_turn"], first["observation_turn"])
+        saved = load_file(checked_reference(recovery["input_ref"]))
+        torch.testing.assert_close(saved["joint_angles"], torch.tensor([.25, *TARGETS[1:]]), rtol=0, atol=0)
+        self.assertEqual(self.embeddings.observations[1], tuple(
+            (frame["source_camera"], checked_reference(frame)) for frame in latest["reply"]["observation"]["image_refs"]))
+
+    def test_stall_tolerance_accepts_small_jitter_only_when_selected(self):
+        self.prepare_controller()
+        self.backend.first_move_partial_steps = 2
+        cases = ((.000026, .00003, 2), (.000031, .00003, 3), (.000026, None, 3))
+        for index, (change, setting, expected_steps) in enumerate(cases):
+            with self.subTest(change=change, tolerance=setting):
+                self.backend.partial_shoulder_change = change
+                options = {"stall_tolerance_radians": setting} if setting is not None else {}
+                run_id = f"tolerance-{index}"
+                admission = self.start_trial(run_id, allow_stall_recovery=True, **options)
+                result = self.finish_trial(run_id)
+                self.assertEqual(admission["stall_tolerance_radians"], setting or 0.0)
+                self.assertEqual(result["stall_tolerance_radians"], setting or 0.0)
+                self.assertEqual(result["native_control_steps"], expected_steps)
+                self.assertEqual(result["decisions"], 2)
+                if expected_steps == 2:
+                    event, = result["stall_events"]
+                    self.assertEqual(event["stall_tolerance_radians"], setting)
+                    self.assertAlmostEqual(event["absolute_joint_changes_radians"][0], change, places=10)
+                    self.assertEqual(event["absolute_joint_changes_radians"][1:], [0.0] * 5)
+                    decision = read_json(checked_reference(result["decision_refs"][1]))
+                    self.assertEqual(decision["simulator_reply_ref"], event["simulator_reply_refs"][-1])
+                else:
+                    self.assertEqual(result["stall_events"], [])
+
+    def test_stall_recovery_is_off_by_default(self):
+        self.prepare_controller()
+        self.backend.first_move_partial_steps = 2
+        admission = self.start_trial()
+        result = self.finish_trial()
+        self.assertFalse(admission["allow_stall_recovery"])
+        self.assertFalse(result["allow_stall_recovery"])
+        self.assertEqual(result["stall_events"], [])
+        self.assertEqual(self.backend.targets, [TARGETS] * 3)
+
+    def test_stall_recovery_rejects_non_boolean_values_before_movement(self):
+        for value in (1, "true", None):
+            with self.subTest(value=value), self.assertRaisesRegex(RuntimeError, "must be a JSON boolean"):
+                self.call("run_trial", {"run_id": "bad", "trial_id": 11, "instruction": "Run the saved scene.",
+                          "arrival_tolerance_radians": .01, "allow_stall_recovery": value})
+        self.assertEqual(self.client.calls, [])
+        self.assertFalse((self.runner_path / "trials" / "bad").exists())
+
+    def test_stall_tolerance_requires_a_finite_nonnegative_number_and_recovery(self):
+        arguments = {"run_id": "bad", "trial_id": 11, "instruction": "Run the saved scene.",
+                     "arrival_tolerance_radians": .01}
+        for value in (-0.01, float("nan"), float("inf"), "0.00003"):
+            with self.subTest(value=value), self.assertRaises(RuntimeError):
+                self.call("run_trial", {**arguments, "allow_stall_recovery": True, "stall_tolerance_radians": value})
+        with self.assertRaisesRegex(RuntimeError, "requires allow_stall_recovery"):
+            self.call("run_trial", {**arguments, "stall_tolerance_radians": .00003})
+        self.assertEqual(self.client.calls, [])
+        self.assertFalse((self.runner_path / "trials" / "bad").exists())
 
     def test_live_skip_waits_for_pending_move_then_refreshes_observation(self):
         self.prepare_controller()
@@ -279,6 +372,39 @@ class ControllerRunnerTests(unittest.TestCase):
         self.assertEqual(entries[0]["value"], .375)
         self.assertEqual(self.call("inspect_controller")["manifest_ref"], edit["manifest_ref"])
 
+    def test_resume_accepts_repacked_encoder_with_identical_contents(self):
+        self.runner_path = self.root / "indexed-study"
+        archived = {
+            "snapshot": "original",
+            "configuration": {"path": "original/config.json", "sha256": "configuration"},
+            "index": {"path": "original/index.json", "sha256": "original-index"},
+            "processor_files": {"tokenizer.json": {"path": "original/tokenizer.json", "sha256": "tokenizer"}},
+            "retained_weights_sha256": "retained-tensors",
+            "device": "cpu",
+        }
+        self.embeddings.identity = archived
+        self.new_runner()
+        relocated = deepcopy(archived)
+        relocated["snapshot"] = "relocated"
+        relocated["configuration"]["path"] = "relocated/config.json"
+        relocated["index"] = None
+        relocated["processor_files"]["tokenizer.json"]["path"] = "relocated/tokenizer.json"
+        self.embeddings.identity = relocated
+        self.new_runner(resume=True)
+        self.assertEqual(read_json(self.runner_path / "study.json")["embeddings"], archived)
+
+        for field, section in (("retained_weights_sha256", ()), ("sha256", ("configuration",)),
+                               ("sha256", ("processor_files", "tokenizer.json")), ("device", ())):
+            with self.subTest(field=field, section=section):
+                changed = deepcopy(relocated)
+                target = changed
+                for key in section:
+                    target = target[key]
+                target[field] = "different"
+                self.embeddings.identity = changed
+                with self.assertRaisesRegex(ValueError, "same study config, encoder contents and saved scenes"):
+                    self.new_runner(resume=True)
+
     def test_half_speed_uses_original_six_joint_limits_and_restores_legacy_speed(self):
         backend = OfficialBackend.__new__(OfficialBackend)
         backend.joint_ids = [4, 0, 6, 2, 5, 1]
@@ -309,18 +435,20 @@ class ControllerRunnerTests(unittest.TestCase):
         request = self.client.request
 
         def disconnect_on_step(method, arguments=None):
-            if method == "step_absolute":
+            if method == "step_absolute" and self.backend.targets:
                 self.client.uncertain = True
                 raise UnknownReply("Disposable transport lost the step response")
             return request(method, arguments)
 
         with patch.object(self.client, "request", side_effect=disconnect_on_step):
-            self.start_trial()
+            self.start_trial(allow_stall_recovery=True)
             self.runner.thread.join(timeout=10)
             self.assertFalse(self.runner.thread.is_alive())
         outcome = self.call("read_result", {"run_id": "trial-one"})["outcome"]
         self.assertFalse(outcome["ok"])
         self.assertTrue(outcome["simulator_state_unknown"])
+        self.assertEqual(outcome["result"]["decisions"], 1)
+        self.assertEqual(outcome["result"]["stall_events"], [])
         self.assertIsNone(outcome["result"]["evaluator"].get("official_success"))
         self.assertTrue(checked_reference(outcome["result"]["camera_recording"]["start_ref"]).is_file())
 

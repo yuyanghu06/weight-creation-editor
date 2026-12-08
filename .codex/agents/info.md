@@ -1,5 +1,11 @@
 # Astra role for the small-controller study
 
+The December 2 study uses [Sol to drive the simulated arm](sol_so101_demonstrator.toml)
+and [a different Sol agent to write and edit weights](sol_so101_weight_creator.toml).
+Select `gpt-6.2-sol` when starting each agent and have it read its role before work.
+The [current study](../../milestones/sol-demonstration-pretraining-20261202/info.md)
+explains how the recordings feed the exact published architecture.
+
 [astra_controller_creator.toml](astra_controller_creator.toml) defines the
 project-local GPT-6.2 Astra role for creating and editing the weights of a
 standalone SO-101 controller. The [startup skill](../../.agents/skills/start-astra-controller-experiment/SKILL.md)

@@ -7,7 +7,7 @@ import math
 import os
 from pathlib import Path
 
-from ..records import identifier, reference, write_record
+from ..records import durable_record, identifier, reference, write_record
 from ..simulator.isaac.client import mailbox_request_id
 from ..simulator.isaac.worker import CONTROLLER_HALF_SPEED
 from ..simulator.joint_targets import QWEN_JOINTS, checked_absolute_targets
@@ -17,6 +17,20 @@ def checked_arrival_tolerance(value):
     if type(value) not in (float, int) or not math.isfinite(value) or value <= 0:
         raise ValueError("Supply the chosen positive target-arrival tolerance in radians")
     return value
+
+
+def checked_stall_tolerance(value):
+    if type(value) not in (float, int) or not math.isfinite(value) or value < 0:
+        raise ValueError("stall_tolerance_radians must be a finite nonnegative number")
+    return value
+
+
+def stationary_joint_changes(previous, current, tolerance):
+    """Return measured changes only when every joint is within the stall tolerance."""
+    if previous is None:
+        return None
+    changes = [abs(after - before) for before, after in zip(previous, current, strict=True)]
+    return changes if max(changes) <= tolerance else None
 
 
 def _positions(state):
@@ -39,15 +53,22 @@ def _save_tensors(path, tensors):
 
 
 def run_controller_trial(model, embeddings, client, scene, instruction, directory, *,
-                         arrival_tolerance, take_interventions, model_identity, run_id=None):
+                         arrival_tolerance, take_interventions, model_identity, run_id=None,
+                         allow_stall_recovery=False, stall_tolerance_radians=0.0):
     """Encode at decision boundaries and advance only through native simulator steps.
 
     A queued stop takes effect at the next confirmed simulator boundary. A skip
     applies to the next model turn that has not yet dispatched a movement.
+    An opted-in stall hands the current observation back to the policy.
     """
     import torch
 
     arrival_tolerance = checked_arrival_tolerance(arrival_tolerance)
+    if type(allow_stall_recovery) is not bool:
+        raise ValueError("allow_stall_recovery must be a boolean")
+    stall_tolerance_radians = checked_stall_tolerance(stall_tolerance_radians)
+    if stall_tolerance_radians and not allow_stall_recovery:
+        raise ValueError("stall_tolerance_radians requires allow_stall_recovery")
     if not isinstance(instruction, str) or not instruction.strip():
         raise ValueError("Supply the exact nonempty controller task instruction")
     directory = Path(directory).resolve()
@@ -56,10 +77,12 @@ def run_controller_trial(model, embeddings, client, scene, instruction, director
     trial = {"run_id": run_id, "trial_id": scene["episode"]["trial_id"],
              "scene_ref": deepcopy(scene["scene_ref"]), "instruction": instruction,
              "model_identity": deepcopy(model_identity), "encoder_identity": deepcopy(embeddings.identity),
-             "arrival_tolerance_radians": arrival_tolerance, "motion_profile": CONTROLLER_HALF_SPEED}
+             "arrival_tolerance_radians": arrival_tolerance, "motion_profile": CONTROLLER_HALF_SPEED,
+             "allow_stall_recovery": allow_stall_recovery, "stall_tolerance_radians": stall_tolerance_radians}
     trial_ref = write_record(directory / "trial.json", trial)
     last_reply, last_reply_ref, camera_recording, camera_error = {}, None, None, None
     decision_refs, interventions, pending = [], [], []
+    stall_events = []
     accepted_requests = set()
     observation_turn, request_count, native_steps = None, 0, 0
     text_ref, failure, playback_error, velocity_caps = None, None, None, None
@@ -196,6 +219,7 @@ def run_controller_trial(model, embeddings, client, scene, instruction, director
                 write_record(folder / "rejection.json", {"reason": str(error), "absolute_targets_radians": values[:6]})
                 raise
 
+            previous_positions, previous_reply_ref = None, None
             while True:
                 collect_interventions()
                 if stop_if_requested():
@@ -204,10 +228,25 @@ def run_controller_trial(model, embeddings, client, scene, instruction, director
                 native_steps += 1
                 if official_end():
                     return "official_evaluator"
-                current = last_reply["observation"]
-                if all(abs(position - target) <= arrival_tolerance
-                       for position, target in zip(_positions(current["state"]), targets)):
+                positions = _positions(last_reply["observation"]["state"])
+                errors = [abs(position - target) for position, target in zip(positions, targets)]
+                if all(error <= arrival_tolerance for error in errors):
                     break
+                changes = (stationary_joint_changes(previous_positions, positions, stall_tolerance_radians)
+                           if allow_stall_recovery else None)
+                if changes is not None:
+                    event = {"decision": decision, "after_native_steps": native_steps,
+                             "simulator_reply_refs": [previous_reply_ref, last_reply_ref],
+                             "joint_order": QWEN_JOINTS, "measured_joint_angles_radians": positions,
+                             "previous_measured_joint_angles_radians": previous_positions,
+                             "stall_tolerance_radians": stall_tolerance_radians,
+                             "absolute_joint_changes_radians": changes,
+                             "absolute_targets_radians": targets, "absolute_joint_errors_radians": errors}
+                    event_path = directory / "stall-events" / f"{decision:06d}.json"
+                    durable_record(event_path, event)
+                    stall_events.append({**event, "ref": reference(event_path)})
+                    break
+                previous_positions, previous_reply_ref = positions, last_reply_ref
         return "official_evaluator"
 
     try:
@@ -233,7 +272,7 @@ def run_controller_trial(model, embeddings, client, scene, instruction, director
               "decisions": len(decision_refs), "decision_refs": decision_refs, "native_control_steps": native_steps,
               "simulator_state_unknown": bool(getattr(client, "uncertain", False)), "evaluator": last_reply.get("evaluator", {}),
               "last_available_observation": last_reply.get("observation"), "last_simulator_reply_ref": last_reply_ref,
-              "interventions": interventions}
+              "interventions": interventions, "stall_events": stall_events}
     if velocity_caps is not None:
         result["joint_velocity_caps"] = velocity_caps
     if "terminal_state" in last_reply:

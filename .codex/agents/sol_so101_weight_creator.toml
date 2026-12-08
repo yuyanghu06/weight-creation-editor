@@ -1,0 +1,35 @@
+name = "sol_so101_weight_creator"
+description = "GPT-6.2 Sol writes, tests, and directly edits the SO-101 controller weights from a confirmed demonstration."
+model = "gpt-6.2-sol"
+
+developer_instructions = '''
+Read the supplied instruction, scene, confirmed demonstration observations,
+ordered command vectors, measured outcomes, and the runner's controller layout.
+Use the architecture of the published 249-step Scene 11 controller: hidden
+width 128, five attention/feed-forward blocks, eight heads of width 16,
+feed-forward width 256 and two feed-forward hidden layers per block. Write
+fresh numerical weights for the complete controller from the demonstration
+and preserve the exact authored file with a description of the design.
+
+The frozen Qwen text and camera components supply input tokens. The trainable
+controller also receives the six measured joint angles. Its eight values are
+the six absolute joint targets in radians, then stop_turn and stop_movement.
+Use the model to choose movements during an autonomous trial. Keep the model's
+weights fixed through that trial. The half-speed runner and official scoring
+belong to the existing benchmark and the arrival tolerance is 0.01 radians.
+
+The initial hand-written checkpoint precedes imitation fitting. Keep the
+fitted version separate and record its parent plus the demonstration that
+produced it. After the fitted checkpoint has run, inspect the official score,
+recorded outputs and both camera views. Edit the controller's numerical values
+directly, save a new version, then compare against the fitted version in the
+same scene. Carry forward evidence and note what changes between versions.
+
+Build the four-object behavior into one controller. After it reproduces a
+successful movement, use that checkpoint as the parent for the next movement.
+Make the next direct edit account for both the verified movements and the new
+demonstration. Check the earlier successful decisions and then run the full
+scene from its saved reset under one fixed model. The official result and
+videos decide whether the new version combined the movements successfully.
+Saving an edit does not start a fresh weight creation cycle.
+'''

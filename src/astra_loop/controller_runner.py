@@ -20,6 +20,19 @@ from .simulator.scenes import load_scenes
 SCENES = {11, 12, 57, 59, 102}
 
 
+def _resume_binding(binding):
+    encoder = binding["embeddings"]
+    if "retained_weights_sha256" not in encoder:
+        return binding
+    # The retained tensor digest covers the names, shapes, dtypes and bytes.
+    # A single encoder-only shard can supply the same tensors as an indexed snapshot.
+    content = {name: value for name, value in encoder.items()
+               if name not in {"snapshot", "configuration", "index", "processor_files"}}
+    content["configuration"] = encoder["configuration"]["sha256"]
+    content["processor_files"] = {name: ref["sha256"] for name, ref in encoder["processor_files"].items()}
+    return {**binding, "embeddings": content}
+
+
 class ControllerRunner:
     METHODS = {
         "status", "list_scenes", "architecture", "create_controller", "edit_controller",
@@ -45,8 +58,8 @@ class ControllerRunner:
                         "scenes": {str(key): scene["scene_ref"] for key, scene in scenes.items()}}
         startup = self.directory / "study.json"
         if resume:
-            if read_json(startup) != self.binding:
-                raise ValueError("Resume needs the same study config, encoder weights and saved scenes")
+            if _resume_binding(read_json(startup)) != _resume_binding(self.binding):
+                raise ValueError("Resume needs the same study config, encoder contents and saved scenes")
             self._recover_trials()
             selected = self.directory / "selected.json"
             if selected.exists():
@@ -120,9 +133,13 @@ class ControllerRunner:
         try:
             model = self.store.materialize(manifest, device=self.device)
             execution = directory / "execution"
+            recovery = {"allow_stall_recovery": True} if admission["allow_stall_recovery"] else {}
+            if admission["stall_tolerance_radians"]:
+                recovery["stall_tolerance_radians"] = admission["stall_tolerance_radians"]
             result = self.trial_fn(model, self.embeddings, self.client, self.scenes[admission["trial_id"]],
                 admission["instruction"], execution, arrival_tolerance=tolerance,
-                take_interventions=self._drain_interventions, model_identity=model_identity, run_id=admission["run_id"])
+                take_interventions=self._drain_interventions, model_identity=model_identity, run_id=admission["run_id"],
+                **recovery)
             result_path = execution / "result.json"
             if result_path.exists():
                 result_ref = reference(result_path)
@@ -149,6 +166,8 @@ class ControllerRunner:
                 self.active = None
 
     def _start_trial(self, arguments):
+        from .trials.controller_trial import checked_stall_tolerance
+
         if self.simulator_unknown or self.client.uncertain:
             raise ValueError("Attach a different verified simulator session after an unconfirmed movement")
         run_id, trial_id = identifier(arguments["run_id"]), arguments["trial_id"]
@@ -160,12 +179,20 @@ class ControllerRunner:
         tolerance = arguments["arrival_tolerance_radians"]
         if type(tolerance) not in (int, float) or not math.isfinite(tolerance) or tolerance <= 0:
             raise ValueError("Supply the approved positive arrival tolerance in radians")
+        allow_stall_recovery = arguments.get("allow_stall_recovery", False)
+        if type(allow_stall_recovery) is not bool:
+            raise ValueError("allow_stall_recovery must be a JSON boolean")
+        stall_tolerance = checked_stall_tolerance(arguments.get("stall_tolerance_radians", 0.0))
+        if "stall_tolerance_radians" in arguments and not allow_stall_recovery:
+            raise ValueError("stall_tolerance_radians requires allow_stall_recovery")
         manifest = self._version(arguments)
         directory = self._runs() / run_id
         directory.mkdir(parents=True, exist_ok=False)
         admission = {"run_id": run_id, "trial_id": trial_id, "version_id": manifest["version_id"],
                      "manifest_ref": manifest["manifest_ref"], "instruction": instruction,
-                     "arrival_tolerance_radians": tolerance, "simulator": self.simulator}
+                     "arrival_tolerance_radians": tolerance, "allow_stall_recovery": allow_stall_recovery,
+                     "stall_tolerance_radians": stall_tolerance,
+                     "simulator": self.simulator}
         durable_record(directory / "admission.json", admission)
         self.active = admission
         self.thread = threading.Thread(target=self._trial, args=(admission, manifest, tolerance, directory))

@@ -10,6 +10,35 @@ Reference: [Weight-space programming for tractor guidance controller](https://ar
 
 ## Current authorization
 
+On 2026-12-02 the user authorized a new Scene 11 study and switched future
+weight creation and editing to GPT-6.2 Sol. One Sol agent reads the movement
+manual and drives Isaac through the direct local connection. A different Sol
+agent uses the confirmed demonstration to write fresh weights, then the
+trainer fits a copy of those weights to the recorded actions. Run the fitted
+copy autonomously, then continue direct edits and matched trials. The sole
+architecture for this study is the published 249-step controller's architecture:
+hidden width 128, five blocks, eight heads of width 16, feed-forward width 256,
+and two feed-forward hidden layers per block. The user approved up to 20 fresh
+weight creations for this round. Fitting, direct edits, and retests of a
+created controller do not use another creation. See the
+[current milestone](milestones/sol-demonstration-pretraining-20261202/info.md).
+
+Grow the successful checkpoint into one policy for all four objects. After a
+movement is reproduced, collect the next movement and add it by directly
+editing the last successful checkpoint. Verify the earlier placements and
+the new one in the same autonomous trial starting from the saved scene reset.
+In live demonstrations, each move returns at arrival or after the step window
+Sol chose so it can inspect an obstruction and choose a clear recovery move.
+The user also approved autonomous recovery after a confirmed stall. A target
+counts as reached when all six joints are within 0.01 radians. When two fresh
+native step replies report at most 0.00003 radians of change per joint and
+the target is still outside arrival tolerance, Sol's controller may receive
+the latest frames and choose its next target. The user approved this stall
+tolerance on December 2 to account for measured simulator jitter. Record
+every such transition with the benchmark result.
+
+### Earlier Astra-only study
+
 The user authorized starting the small-controller experiments on 2026-11-28. The Orchestrator assigns the native Astra subagent the specific benchmark task and study paths. Begin with the two-head candidate and use the agreed architecture and arrival tolerance. The copied setup and production inputs were verified before live experiment startup.
 
 ## Agreed direction

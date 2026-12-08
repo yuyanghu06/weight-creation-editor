@@ -40,3 +40,13 @@ its issuer, request and outcome. The runner saves exact inputs and outputs,
 the simulated state and requested targets, official scoring and the paired
 camera recording. An invalid target ends the trial with a recorded error
 before any movement from that target.
+
+### Confirmed stalls in the Sol study
+
+With `allow_stall_recovery` enabled, the runner compares joint readings
+from two confirmed native steps for the same target. A stall means all six
+changes are within `stall_tolerance_radians` while the target is still
+outside arrival tolerance. The controller gets the latest observation for
+its next decision. The result lists the saved evidence in `stall_events`,
+with both movement replies and the measured differences. A missing or
+unconfirmed simulator reply cannot produce a recovery decision.

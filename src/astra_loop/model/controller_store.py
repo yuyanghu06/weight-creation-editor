@@ -30,6 +30,15 @@ def _implementation_refs(spec):
     return {"implementation_ref": base}
 
 
+def _attributed_origin(legacy_kind, kind, arguments, **details):
+    model = arguments.get("author_model")
+    if model is None:
+        return {"kind": legacy_kind, **details}
+    if not isinstance(model, str) or not model.strip():
+        raise ValueError("Supply a nonempty author model when recording controller authorship")
+    return {"kind": kind, "author_model": model, **details}
+
+
 class ControllerStore:
     def __init__(self, directory):
         self.directory = Path(directory).resolve()
@@ -99,8 +108,11 @@ class ControllerStore:
         return {**manifest, "manifest_ref": reference(final / "version.json")}
 
     def create(self, arguments):
-        return self._save(arguments["version_id"], arguments["architecture"], self._read_source(arguments),
-                          {"kind": "astra_supplied", "source_ref": arguments.get("weights_ref")})
+        origin = _attributed_origin("astra_supplied", "agent_supplied", arguments,
+                                    source_ref=arguments.get("weights_ref"))
+        if "evidence" in arguments:
+            origin["evidence"] = arguments["evidence"]
+        return self._save(arguments["version_id"], arguments["architecture"], self._read_source(arguments), origin)
 
     def describe(self, version_id):
         directory = self.directory / identifier(version_id)
@@ -154,9 +166,9 @@ class ControllerStore:
             if type(value) not in (int, float) or not math.isfinite(value):
                 raise ValueError("An individual weight edit needs a finite number")
             self._entry(updated, edit).fill_(value)
-        return self._save(arguments["version_id"], base["architecture"], updated,
-                          {"kind": "astra_edit", "base_ref": base["manifest_ref"],
-                           "source_ref": arguments.get("weights_ref"), "evidence": arguments.get("evidence")})
+        origin = _attributed_origin("astra_edit", "agent_edit", arguments, base_ref=base["manifest_ref"],
+                                    source_ref=arguments.get("weights_ref"), evidence=arguments.get("evidence"))
+        return self._save(arguments["version_id"], base["architecture"], updated, origin)
 
     def materialize(self, manifest, *, device):
         spec = manifest["architecture"]
